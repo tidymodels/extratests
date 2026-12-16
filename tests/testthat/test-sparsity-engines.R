@@ -1,10 +1,7 @@
 test_that("boost_tree - xgboost - regression", {
   skip_if_not_installed("xgboost")
   skip_if_not_installed("modeldata")
-  skip_if_not_installed("hardhat", "1.4.1")
-  skip_if_not_installed("recipes", "1.1.1.9000")
   skip_if_not_installed("parsnip", "1.3.0")
-  skip_if_not_installed("workflows", "1.2.0")
 
   data("ames", package = "modeldata")
 
@@ -25,10 +22,7 @@ test_that("boost_tree - xgboost - regression", {
 test_that("boost_tree - xgboost - classification", {
   skip_if_not_installed("xgboost")
   skip_if_not_installed("modeldata")
-  skip_if_not_installed("hardhat", "1.4.1")
-  skip_if_not_installed("recipes", "1.1.1.9000")
   skip_if_not_installed("parsnip", "1.3.0")
-  skip_if_not_installed("workflows", "1.2.0")
 
   data("ames", package = "modeldata")
 
@@ -50,10 +44,7 @@ test_that("boost_tree - xgboost - regression", {
   skip_if_not_installed("bonsai")
   skip_if_not_installed("lightgbm")
   skip_if_not_installed("modeldata")
-  skip_if_not_installed("hardhat", "1.4.1")
-  skip_if_not_installed("recipes", "1.1.1.9000")
   skip_if_not_installed("parsnip", "1.3.0")
-  skip_if_not_installed("workflows", "1.2.0")
 
   data("ames", package = "modeldata")
 
@@ -77,10 +68,7 @@ test_that("boost_tree - xgboost - classification", {
   skip_if_not_installed("bonsai")
   skip_if_not_installed("lightgbm")
   skip_if_not_installed("modeldata")
-  skip_if_not_installed("hardhat", "1.4.1")
-  skip_if_not_installed("recipes", "1.1.1.9000")
   skip_if_not_installed("parsnip", "1.3.0")
-  skip_if_not_installed("workflows", "1.2.0")
 
   data("ames", package = "modeldata")
 
@@ -103,10 +91,7 @@ test_that("boost_tree - xgboost - classification", {
 test_that("linear_reg - glmnet - regression", {
   skip_if_not_installed("glmnet")
   skip_if_not_installed("modeldata")
-  skip_if_not_installed("hardhat", "1.4.1")
-  skip_if_not_installed("recipes", "1.1.1.9000")
   skip_if_not_installed("parsnip", "1.3.0")
-  skip_if_not_installed("workflows", "1.2.0")
 
   data("ames", package = "modeldata")
 
@@ -127,10 +112,7 @@ test_that("linear_reg - glmnet - regression", {
 test_that("logistic_reg - glmnet - classification", {
   skip_if_not_installed("glmnet")
   skip_if_not_installed("modeldata")
-  skip_if_not_installed("hardhat", "1.4.1")
-  skip_if_not_installed("recipes", "1.1.1.9000")
   skip_if_not_installed("parsnip", "1.3.0")
-  skip_if_not_installed("workflows", "1.2.0")
 
   data("ames", package = "modeldata")
 
@@ -151,10 +133,7 @@ test_that("logistic_reg - glmnet - classification", {
 test_that("logistic_reg - LiblineaR - classification", {
   skip_if_not_installed("LiblineaR")
   skip_if_not_installed("modeldata")
-  skip_if_not_installed("hardhat", "1.4.1")
-  skip_if_not_installed("recipes", "1.1.1.9000")
   skip_if_not_installed("parsnip", "1.3.0")
-  skip_if_not_installed("workflows", "1.2.0")
 
   data("ames", package = "modeldata")
 
@@ -177,10 +156,7 @@ test_that("logistic_reg - LiblineaR - classification", {
 test_that("multinom_reg - glmnet - classification", {
   skip_if_not_installed("glmnet")
   skip_if_not_installed("modeldata")
-  skip_if_not_installed("hardhat", "1.4.1")
-  skip_if_not_installed("recipes", "1.1.1.9000")
   skip_if_not_installed("parsnip", "1.3.0")
-  skip_if_not_installed("workflows", "1.2.0")
 
   data("ames", package = "modeldata")
 
@@ -201,10 +177,7 @@ test_that("multinom_reg - glmnet - classification", {
 test_that("rand_forest - ranger - regression", {
   skip_if_not_installed("ranger")
   skip_if_not_installed("modeldata")
-  skip_if_not_installed("hardhat", "1.4.1")
-  skip_if_not_installed("recipes", "1.1.1.9000")
   skip_if_not_installed("parsnip", "1.3.0")
-  skip_if_not_installed("workflows", "1.2.0")
 
   data("ames", package = "modeldata")
 
@@ -225,10 +198,7 @@ test_that("rand_forest - ranger - regression", {
 test_that("rand_forest - ranger - classification", {
   skip_if_not_installed("ranger")
   skip_if_not_installed("modeldata")
-  skip_if_not_installed("hardhat", "1.4.1")
-  skip_if_not_installed("recipes", "1.1.1.9000")
   skip_if_not_installed("parsnip", "1.3.0")
-  skip_if_not_installed("workflows", "1.2.0")
 
   data("ames", package = "modeldata")
 
@@ -249,10 +219,7 @@ test_that("rand_forest - ranger - classification", {
 test_that("svm_linear - LiblineaR - regression", {
   skip_if_not_installed("LiblineaR")
   skip_if_not_installed("modeldata")
-  skip_if_not_installed("hardhat", "1.4.1")
-  skip_if_not_installed("recipes", "1.1.1.9000")
   skip_if_not_installed("parsnip", "1.3.0")
-  skip_if_not_installed("workflows", "1.2.0")
 
   data("ames", package = "modeldata")
 
