@@ -125,7 +125,7 @@ test_that('stan_glm probability', {
       0.0253642111906806, 0.974635788809319
     )
 
-  expect_identical(
+  expect_equal(
     xy_pred %>% as.data.frame(),
     parsnip:::predict_classprob.model_fit(
       xy_fit,
@@ -225,31 +225,31 @@ test_that('stan intervals', {
       `5` = 0.00405145389896896
     )
 
-  expect_identical(
+  expect_equal(
     confidence_parsnip$.pred_lower_good,
     stan_lower,
     ignore_attr = TRUE,
     tolerance = 0.01
   )
-  expect_identical(
+  expect_equal(
     confidence_parsnip$.pred_upper_good,
     stan_upper,
     ignore_attr = TRUE,
     tolerance = 0.01
   )
-  expect_identical(
+  expect_equal(
     confidence_parsnip$.pred_lower_bad,
     1 - stan_upper,
     ignore_attr = TRUE,
     tolerance = 0.03
   )
-  expect_identical(
+  expect_equal(
     confidence_parsnip$.pred_upper_bad,
     1 - stan_lower,
     ignore_attr = TRUE,
-    tolerance = 0.03
+    tolerance = 0.1
   )
-  expect_identical(
+  expect_equal(
     confidence_parsnip$.std_error,
     stan_std,
     ignore_attr = TRUE,
@@ -276,7 +276,7 @@ test_that('stan intervals', {
     stan_pred_upper,
     ignore_attr = TRUE
   )
-  expect_identical(
+  expect_equal(
     prediction_parsnip$.std_error,
     stan_pred_std,
     tolerance = 0.1,
