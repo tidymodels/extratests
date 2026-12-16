@@ -93,14 +93,10 @@ test_that('can prep recipes with no keep_original_cols', {
   rec$steps[[1]]$keep_original_cols <- NULL
 
   skip_if_not_installed("recipes", minimum_version = "1.0.8.9000")
-  expect_warning(
-    nnmf_trained <- prep(rec, training = iris, verbose = FALSE),
-    "`keep_original_cols` was added to"
-  )
+  expect_snapshot(nnmf_trained <- prep(rec, training = iris, verbose = FALSE))
 
-  expect_error(
-    nnmf_pred <- bake(nnmf_trained, new_data = iris, all_predictors()),
-    NA
+  expect_no_error(
+    nnmf_pred <- bake(nnmf_trained, new_data = iris, all_predictors())
   )
 })
 

@@ -15,14 +15,13 @@ test_that('discrim_flexible - earth case weights', {
 
   dat <- make_two_class_wts()
 
-  expect_error(
+  expect_no_error(
     {
       wt_fit <-
         discrim_flexible(prune_method = "none") %>%
         set_engine("earth") %>%
         fit(Class ~ ., data = two_class_dat, case_weights = dat$wts)
-    },
-    regexp = NA
+    }
   )
 
   unwt_fit <-
@@ -46,14 +45,13 @@ test_that('LDA - sda case weights', {
   wts <- order(-two_class_dat$B)
   wts <- importance_weights(wts)
 
-  expect_error(
+  expect_no_error(
     {
       wt_fit <-
         discrim_linear(penalty = 0.0001) %>%
         set_engine("mda") %>%
         fit(Class ~ ., data = two_class_dat, case_weights = dat$wts)
-    },
-    regexp = NA
+    }
   )
 
   unwt_fit <-

@@ -10,6 +10,14 @@
 # error without model formula (workflow, with tune)
 
     Code
+      gam_res <- suppressMessages(gam_wflow %>% fit_resamples(bootstraps(mtcars)))
+    Condition
+      Warning:
+      All models failed. Run `show_notes(.Last.tune.result)` for more information.
+
+---
+
+    Code
       show_notes(gam_res)
     Output
       unique notes:
@@ -18,6 +26,15 @@
       i See `?parsnip::model_formula()` to learn more.
 
 # error without model formula (no workflow, with tune)
+
+    Code
+      gam_res <- suppressMessages(gam_spec %>% fit_resamples(mpg ~ ., bootstraps(
+        mtcars)))
+    Condition
+      Warning:
+      All models failed. Run `show_notes(.Last.tune.result)` for more information.
+
+---
 
     Code
       show_notes(gam_res)

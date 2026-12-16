@@ -14,7 +14,7 @@ test_that('bag_tree - rpart case weights', {
 
   dat <- make_two_class_wts()
 
-  expect_error(
+  expect_no_error(
     {
       set.seed(1)
       wt_fit <-
@@ -22,8 +22,7 @@ test_that('bag_tree - rpart case weights', {
         set_engine("rpart") %>%
         set_mode("classification") %>%
         fit(Class ~ ., data = two_class_dat, case_weights = dat$wts)
-    },
-    regexp = NA
+    }
   )
 
   set.seed(1)
@@ -43,7 +42,7 @@ test_that('bag_tree - C50 case weights', {
   wts <- order(-two_class_dat$B)
   wts <- importance_weights(wts)
 
-  expect_error(
+  expect_no_error(
     {
       set.seed(1)
       wt_fit <-
@@ -51,8 +50,7 @@ test_that('bag_tree - C50 case weights', {
         set_engine("C5.0") %>%
         set_mode("classification") %>%
         fit(Class ~ ., data = two_class_dat, case_weights = wts)
-    },
-    regexp = NA
+    }
   )
 
   set.seed(1)
@@ -76,7 +74,7 @@ test_that('bag_mars - earth case weights', {
 
   dat <- make_ames_wts()
 
-  expect_error(
+  expect_no_error(
     {
       set.seed(1)
       wt_fit <-
@@ -88,8 +86,7 @@ test_that('bag_mars - earth case weights', {
           data = dat$full[1:100, ],
           case_weights = dat$wts[1:100]
         )
-    },
-    regexp = NA
+    }
   )
 
   set.seed(1)

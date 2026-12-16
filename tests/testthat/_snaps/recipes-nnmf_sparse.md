@@ -43,3 +43,12 @@
       * No non-negative matrix factorization was extracted from: Sepal.Length,
         Sepal.Width, Petal.Length, Petal.Width | Trained
 
+# can prep recipes with no keep_original_cols
+
+    Code
+      nnmf_trained <- prep(rec, training = iris, verbose = FALSE)
+    Condition
+      Warning:
+      `keep_original_cols` was added to `step_nnmf_sparse()` after this recipe was created.
+      i Regenerate your recipe to avoid this warning.
+

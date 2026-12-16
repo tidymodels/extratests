@@ -28,37 +28,33 @@ test_that('spark execution', {
 
   # ----------------------------------------------------------------------------
 
-  expect_error(
+  expect_no_error(
     spark_class_fit <-
       fit(
         logistic_reg() %>% set_engine("spark"),
         control = ctrl,
         churn ~ .,
         data = churn_logit_tr
-      ),
-    regexp = NA
+      )
   )
 
   # check for reproducibility and passing extra arguments
-  expect_error(
+  expect_no_error(
     spark_class_fit_dup <-
       fit(
         logistic_reg() %>% set_engine("spark"),
         control = ctrl,
         churn ~ .,
         data = churn_logit_tr
-      ),
-    regexp = NA
+      )
   )
 
-  expect_error(
-    spark_class_pred <- predict(spark_class_fit, churn_logit_te),
-    regexp = NA
+  expect_no_error(
+    spark_class_pred <- predict(spark_class_fit, churn_logit_te)
   )
 
-  expect_error(
-    spark_class_pred_class <- predict(spark_class_fit, churn_logit_te),
-    regexp = NA
+  expect_no_error(
+    spark_class_pred_class <- predict(spark_class_fit, churn_logit_te)
   )
 
   expect_identical(colnames(spark_class_pred), "pred_class")
@@ -68,18 +64,16 @@ test_that('spark execution', {
     as.data.frame(spark_class_pred_class)$pred_class
   )
 
-  expect_error(
-    spark_class_prob <- predict(spark_class_fit, churn_logit_te, type = "prob"),
-    regexp = NA
+  expect_no_error(
+    spark_class_prob <- predict(spark_class_fit, churn_logit_te, type = "prob")
   )
 
-  expect_error(
+  expect_no_error(
     spark_class_prob_classprob <- predict(
       spark_class_fit,
       churn_logit_te,
       type = "prob"
-    ),
-    regexp = NA
+    )
   )
 
   expect_identical(colnames(spark_class_prob), c("pred_No", "pred_Yes"))

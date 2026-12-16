@@ -21,28 +21,17 @@ bad_rf_cls <- rand_forest(mode = "classification") %>%
 test_that('randomForest classification execution', {
   skip_if_not_installed("randomForest")
 
-  # check: passes interactively but not on R CMD check
-  # expect_error(
-  #   fit(
-  #     lc_basic,
-  #     Class ~ funded_amnt + term,
-  #     data = lending_club,
-  #     control = ctrl
-  #   ),
-  #   regexp = NA
-  # )
-
-  expect_error(
+  expect_no_error(
     fit_xy(
       lc_basic,
       control = ctrl,
       x = lending_club[, num_pred],
       y = lending_club$Class
-    ),
-    regexp = NA
+    )
   )
 
-  expect_error(
+  expect_snapshot(
+    error = TRUE,
     fit(
       bad_rf_cls,
       funded_amnt ~ term,
@@ -51,16 +40,8 @@ test_that('randomForest classification execution', {
     )
   )
 
-  # check: passes interactively but not on R CMD check
-  # randomForest_form_catch <- fit(
-  #   bad_rf_cls,
-  #   funded_amnt ~ term,
-  #   data = lending_club,
-  #   control = caught_ctrl
-  # )
-  # expect_s3_class(randomForest_form_catch$fit, "try-error")
-
-  expect_error(
+  expect_snapshot(
+    error = TRUE,
     fit_xy(
       bad_rf_cls,
       x = lending_club[, num_pred],
@@ -180,24 +161,22 @@ bad_rf_reg <- rand_forest(mode = "regression") %>%
 test_that('randomForest regression execution', {
   skip_if_not_installed("randomForest")
 
-  expect_error(
+  expect_no_error(
     fit(
       car_basic,
       car_form,
       data = mtcars,
       control = ctrl
-    ),
-    regexp = NA
+    )
   )
 
-  expect_error(
+  expect_no_error(
     fit_xy(
       car_basic,
       x = mtcars,
       y = mtcars$mpg,
       control = ctrl
-    ),
-    regexp = NA
+    )
   )
 
   randomForest_form_catch <- fit(

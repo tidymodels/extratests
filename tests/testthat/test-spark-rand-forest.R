@@ -18,7 +18,7 @@ test_that('spark execution', {
 
   # ----------------------------------------------------------------------------
 
-  expect_error(
+  expect_no_error(
     spark_reg_fit <-
       fit(
         rand_forest(trees = 5, mode = "regression") %>%
@@ -26,12 +26,11 @@ test_that('spark execution', {
         control = ctrl,
         compounds ~ .,
         data = hpc_rf_tr
-      ),
-    regexp = NA
+      )
   )
 
   # check for reproducibility and passing extra arguments
-  expect_error(
+  expect_no_error(
     spark_reg_fit_dup <-
       fit(
         rand_forest(trees = 5, mode = "regression") %>%
@@ -39,28 +38,23 @@ test_that('spark execution', {
         control = ctrl,
         compounds ~ .,
         data = hpc_rf_tr
-      ),
-    regexp = NA
+      )
   )
 
-  expect_error(
-    spark_reg_pred <- predict(spark_reg_fit, hpc_rf_te),
-    regexp = NA
+  expect_no_error(
+    spark_reg_pred <- predict(spark_reg_fit, hpc_rf_te)
   )
 
-  expect_error(
-    spark_reg_pred_num <- predict(spark_reg_fit, hpc_rf_te),
-    regexp = NA
+  expect_no_error(
+    spark_reg_pred_num <- predict(spark_reg_fit, hpc_rf_te)
   )
 
-  expect_error(
-    spark_reg_dup <- predict(spark_reg_fit_dup, hpc_rf_te),
-    regexp = NA
+  expect_no_error(
+    spark_reg_dup <- predict(spark_reg_fit_dup, hpc_rf_te)
   )
 
-  expect_error(
-    spark_reg_num_dup <- predict(spark_reg_fit_dup, hpc_rf_te),
-    regexp = NA
+  expect_no_error(
+    spark_reg_num_dup <- predict(spark_reg_fit_dup, hpc_rf_te)
   )
 
   expect_identical(colnames(spark_reg_pred), "pred")
@@ -83,7 +77,7 @@ test_that('spark execution', {
 
   # ----------------------------------------------------------------------------
 
-  expect_error(
+  expect_no_error(
     spark_class_fit <-
       fit(
         rand_forest(trees = 5, mode = "classification") %>%
@@ -91,12 +85,11 @@ test_that('spark execution', {
         control = ctrl,
         churn ~ .,
         data = churn_rf_tr
-      ),
-    regexp = NA
+      )
   )
 
   # check for reproducibility and passing extra arguments
-  expect_error(
+  expect_no_error(
     spark_class_fit_dup <-
       fit(
         rand_forest(trees = 5, mode = "classification") %>%
@@ -104,28 +97,23 @@ test_that('spark execution', {
         control = ctrl,
         churn ~ .,
         data = churn_rf_tr
-      ),
-    regexp = NA
+      )
   )
 
-  expect_error(
-    spark_class_pred <- predict(spark_class_fit, churn_rf_te),
-    regexp = NA
+  expect_no_error(
+    spark_class_pred <- predict(spark_class_fit, churn_rf_te)
   )
 
-  expect_error(
-    spark_class_pred_class <- predict(spark_class_fit, churn_rf_te),
-    regexp = NA
+  expect_no_error(
+    spark_class_pred_class <- predict(spark_class_fit, churn_rf_te)
   )
 
-  expect_error(
-    spark_class_dup <- predict(spark_class_fit_dup, churn_rf_te),
-    regexp = NA
+  expect_no_error(
+    spark_class_dup <- predict(spark_class_fit_dup, churn_rf_te)
   )
 
-  expect_error(
-    spark_class_dup_class <- predict(spark_class_fit_dup, churn_rf_te),
-    regexp = NA
+  expect_no_error(
+    spark_class_dup_class <- predict(spark_class_fit_dup, churn_rf_te)
   )
 
   expect_identical(colnames(spark_class_pred), "pred_class")
@@ -139,31 +127,27 @@ test_that('spark execution', {
     as.data.frame(spark_class_dup_class)$pred_class
   )
 
-  expect_error(
-    spark_class_prob <- predict(spark_class_fit, churn_rf_te, type = "prob"),
-    regexp = NA
+  expect_no_error(
+    spark_class_prob <- predict(spark_class_fit, churn_rf_te, type = "prob")
   )
 
-  expect_error(
-    spark_class_dup <- predict(spark_class_fit_dup, churn_rf_te, type = "prob"),
-    regexp = NA
+  expect_no_error(
+    spark_class_dup <- predict(spark_class_fit_dup, churn_rf_te, type = "prob")
   )
 
-  expect_error(
+  expect_no_error(
     spark_class_dup_classprob <- predict(
       spark_class_fit_dup,
       churn_rf_te,
       type = "prob"
-    ),
-    regexp = NA
+    )
   )
-  expect_error(
+  expect_no_error(
     spark_class_prob_classprob <- predict(
       spark_class_fit,
       churn_rf_te,
       type = "prob"
-    ),
-    regexp = NA
+    )
   )
 
   expect_identical(colnames(spark_class_prob), c("pred_No", "pred_Yes"))

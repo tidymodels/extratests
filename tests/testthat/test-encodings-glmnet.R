@@ -27,7 +27,8 @@ test_that('parsnip models with formula interface', {
 
 test_that('parsnip models with xy interface', {
   skip_if(packageVersion("parsnip") < "0.1.7.9001")
-  expect_error(
+  expect_snapshot(
+    error = TRUE,
     parsnip_mod %>%
       fit_xy(x = ames[, c("Year_Built", "Alley")], y = ames$Sale_Price)
   )

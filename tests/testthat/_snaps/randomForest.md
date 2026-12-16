@@ -1,3 +1,20 @@
+# randomForest classification execution
+
+    Code
+      fit(bad_rf_cls, funded_amnt ~ term, data = lending_club, control = ctrl)
+    Condition
+      Error in `fit()`:
+      ! For a classification model, the outcome should be a <factor>, not an integer vector.
+
+---
+
+    Code
+      fit_xy(bad_rf_cls, x = lending_club[, num_pred], y = lending_club$total_bal_il,
+      control = caught_ctrl)
+    Condition
+      Error in `fit_xy()`:
+      ! For a classification model, the outcome should be a <factor>, not an integer vector.
+
 # argument checks for data dimensions
 
     Code

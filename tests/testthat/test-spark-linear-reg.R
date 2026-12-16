@@ -16,28 +16,25 @@ test_that('spark execution', {
   hpc_linreg_tr <- copy_to(sc, hpc[-(1:4), ], "hpc_linreg_tr", overwrite = TRUE)
   hpc_linreg_te <- copy_to(sc, hpc[1:4, -1], "hpc_linreg_te", overwrite = TRUE)
 
-  expect_error(
+  expect_no_error(
     spark_fit <-
       fit(
         linear_reg() %>% set_engine("spark"),
         control = ctrl,
         compounds ~ .,
         data = hpc_linreg_tr
-      ),
-    regexp = NA
+      )
   )
 
   expect_false(has_multi_predict(spark_fit))
   expect_identical(multi_predict_args(spark_fit), NA_character_)
 
-  expect_error(
-    spark_pred <- predict(spark_fit, hpc_linreg_te),
-    regexp = NA
+  expect_no_error(
+    spark_pred <- predict(spark_fit, hpc_linreg_te)
   )
 
-  expect_error(
-    spark_pred_num <- predict(spark_fit, hpc_linreg_te),
-    regexp = NA
+  expect_no_error(
+    spark_pred_num <- predict(spark_fit, hpc_linreg_te)
   )
 
   lm_fit <- lm(compounds ~ ., data = hpc[-(1:4), ])

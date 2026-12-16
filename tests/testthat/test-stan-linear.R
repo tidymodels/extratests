@@ -30,29 +30,28 @@ test_that('stan_glm execution', {
   skip_if_not_installed("rstanarm")
   skip_on_cran()
 
-  expect_error(
+  expect_no_error(
     res <- fit(
       hpc_basic,
       compounds ~ log(input_fields) + class,
       data = hpc,
       control = ctrl
-    ),
-    regexp = NA
+    )
   )
-  expect_error(
+  expect_no_error(
     res <- fit_xy(
       hpc_basic,
       x = hpc[, num_pred],
       y = hpc$input_fields,
       control = ctrl
-    ),
-    regexp = NA
+    )
   )
 
   expect_false(has_multi_predict(res))
   expect_identical(multi_predict_args(res), NA_character_)
 
-  expect_error(
+  expect_snapshot(
+    error = TRUE,
     res <- fit(
       hpc_basic,
       class ~ term,
