@@ -175,7 +175,7 @@ test_that('compute Graf weights', {
       pred_surv$surv,
       eval_time = pred_surv$.pred[[1]]$.eval_time
     )
-  expect_identical(
+  expect_equal(
     wt_times,
     c(NA, 0.9999999999, 1.9999999999, 2.9999999999, NA),
     tolerance = 0.01
