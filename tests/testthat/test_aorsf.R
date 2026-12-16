@@ -15,7 +15,7 @@ test_that('aorsf - regression', {
   pred <- predict(fit, mtcars[1:3, -1])
   expect_s3_class(pred, c("tbl_df", "tbl", "data.frame"))
   expect_named(pred, ".pred")
-  expect_equal(nrow(pred), 3L)
+  expect_shape(pred, nrow = 3L)
 })
 
 test_that('aorsf - classification', {
@@ -38,11 +38,11 @@ test_that('aorsf - classification', {
   pred_cls <- predict(fit, modeldata::two_class_dat[1:3, -3])
   expect_s3_class(pred_cls, c("tbl_df", "tbl", "data.frame"))
   expect_named(pred_cls, ".pred_class")
-  expect_equal(nrow(pred_cls), 3L)
+  expect_shape(pred_cls, nrow = 3L)
   pred_prob <- predict(fit, modeldata::two_class_dat[1:3, -3], type = "prob")
   expect_s3_class(pred_prob, c("tbl_df", "tbl", "data.frame"))
   expect_named(pred_prob, c(".pred_Class1", ".pred_Class2"))
-  expect_equal(nrow(pred_prob), 3L)
+  expect_shape(pred_prob, nrow = 3L)
 })
 
 
@@ -75,7 +75,7 @@ test_that('aorsf - censored regression', {
   pred_time <- predict(fit, sim_dat[1:3, -1], type = "time")
   expect_s3_class(pred_time, c("tbl_df", "tbl", "data.frame"))
   expect_named(pred_time, ".pred_time")
-  expect_equal(nrow(pred_time), 3L)
+  expect_shape(pred_time, nrow = 3L)
 
   pred_prob <- predict(
     fit,
@@ -85,7 +85,7 @@ test_that('aorsf - censored regression', {
   )
   expect_s3_class(pred_prob, c("tbl_df", "tbl", "data.frame"))
   expect_named(pred_prob, c(".pred"))
-  expect_equal(nrow(pred_prob), 3L)
+  expect_shape(pred_prob, nrow = 3L)
   expect_named(pred_prob$.pred[[1]], c(".eval_time", ".pred_survival"))
-  expect_equal(nrow(pred_prob$.pred[[1]]), 2L)
+  expect_shape(pred_prob$.pred[[1]], nrow = 2L)
 })

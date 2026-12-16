@@ -4,5 +4,5 @@ test_that(".get_split_args() works for spatialsample rsets", {
   # do not attach spatialsample, see rsample issue #599
   rs <- spatialsample::spatial_block_cv(spatialsample::boston_canopy, v = 3)
   args <- .get_split_args(rs)
-  expect_equal(args$v, 3)
+  expect_identical(args$v, 3)
 })

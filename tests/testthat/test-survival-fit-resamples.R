@@ -716,7 +716,7 @@ test_that("resampling survival models mixture of metric types including linear_p
   expect_ptype(metric_sum, exp_metric_sum)
   # concordance, integrated, and royston don't have eval_time
   expect_identical(sum(is.na(metric_sum$.eval_time)), 3L)
-  expect_equal(
+  expect_identical(
     as.vector(table(metric_sum$.metric)),
     c(length(time_points), 1L, 1L, 1L)
   )
@@ -735,7 +735,7 @@ test_that("resampling survival models mixture of metric types including linear_p
   expect_identical(nrow(metric_all), (length(time_points) + 3L) * nrow(sim_rs))
   expect_ptype(metric_all, exp_metric_all)
   expect_identical(sum(is.na(metric_all$.eval_time)), 3L * nrow(sim_rs))
-  expect_equal(
+  expect_identical(
     as.vector(table(metric_all$.metric)),
     c(length(time_points), 1L, 1L, 1L) * nrow(sim_rs)
   )
