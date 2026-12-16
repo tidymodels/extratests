@@ -27,17 +27,15 @@ test_that("glmnet execution and model object", {
   )
 
   lr_spec <- logistic_reg(penalty = 0.123) %>% set_engine("glmnet")
-  expect_error(
+  expect_no_error(
     f_fit <- fit(
       lr_spec,
       Class ~ log(funded_amnt) + int_rate + term,
       data = lending_club
-    ),
-    NA
+    )
   )
-  expect_error(
-    xy_fit <- fit_xy(lr_spec, x = lending_club_x, y = lending_club_y),
-    NA
+  expect_no_error(
+    xy_fit <- fit_xy(lr_spec, x = lending_club_x, y = lending_club_y)
   )
 
   expect_identical(f_fit$fit, xy_fit$fit)
@@ -444,9 +442,8 @@ test_that('multi_predict() with default or single penalty value', {
   )
 
   # Can predict using default penalty. See #108
-  expect_error(
-    multi_predict(class_fit, new_data = wa_churn[1:4, vars]),
-    NA
+  expect_no_error(
+    multi_predict(class_fit, new_data = wa_churn[1:4, vars])
   )
 
   # Can deal with single penalty value

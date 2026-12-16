@@ -1,3 +1,11 @@
+# glmnet execution error
+
+    Code
+      fit(hpc_basic, hpc_bad_form, data = hpc)
+    Condition
+      Error:
+      ! object 'nonexistent_variable' not found
+
 # error traps
 
     Code

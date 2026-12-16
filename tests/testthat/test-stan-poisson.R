@@ -26,29 +26,28 @@ test_that('stan_glm execution', {
   skip_if_not_installed("rstanarm")
   skip_on_cran()
 
-  expect_error(
+  expect_no_error(
     res <- fit(
       stan_spec,
       count ~ .,
       data = seniors,
       control = ctrl
-    ),
-    regexp = NA
+    )
   )
-  expect_error(
+  expect_no_error(
     res <- fit_xy(
       stan_spec,
       x = seniors[, 1:3],
       y = seniors$count,
       control = ctrl
-    ),
-    regexp = NA
+    )
   )
 
   expect_false(has_multi_predict(res))
   expect_identical(multi_predict_args(res), NA_character_)
 
-  expect_error(
+  expect_snapshot(
+    error = TRUE,
     res <- fit(
       stan_spec,
       Species ~ term,

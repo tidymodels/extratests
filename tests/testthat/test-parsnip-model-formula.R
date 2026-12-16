@@ -27,10 +27,11 @@ test_that('error without model formula (workflow, with tune)', {
     add_formula(mpg ~ .) %>%
     add_model(gen_additive_mod("regression"))
 
-  expect_warning(
-    gam_res <- gam_wflow %>% fit_resamples(bootstraps(mtcars))
-  ) %>%
-    suppressMessages()
+  expect_snapshot(
+    gam_res <- suppressMessages(
+      gam_wflow %>% fit_resamples(bootstraps(mtcars))
+    )
+  )
 
   expect_snapshot(show_notes(gam_res))
 })
@@ -45,10 +46,11 @@ test_that('error without model formula (no workflow, with tune)', {
 
   gam_spec <- gen_additive_mod("regression")
 
-  expect_warning(
-    gam_res <- gam_spec %>% fit_resamples(mpg ~ ., bootstraps(mtcars))
-  ) %>%
-    suppressMessages()
+  expect_snapshot(
+    gam_res <- suppressMessages(
+      gam_spec %>% fit_resamples(mpg ~ ., bootstraps(mtcars))
+    )
+  )
 
   expect_snapshot(show_notes(gam_res))
 })

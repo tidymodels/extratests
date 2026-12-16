@@ -139,7 +139,8 @@ test_that("can `predict()` a censored workflow with a formula", {
     list(c(".eval_time", ".pred_survival"))
   )
 
-  expect_error(
+  expect_snapshot(
+    error = TRUE,
     predict(wf_fit, new_data = lung, type = "numeric")
   )
 })
@@ -177,7 +178,8 @@ test_that("can `predict()` a censored workflow with a model formula", {
     purrr::map(preds$.pred, names),
     list(c(".eval_time", ".pred_survival"))
   )
-  expect_error(
+  expect_snapshot(
+    error = TRUE,
     predict(wf_fit, new_data = lung, type = "numeric")
   )
 })
@@ -219,7 +221,8 @@ test_that("can `predict()` a censored workflow with variables", {
     list(c(".eval_time", ".pred_survival"))
   )
 
-  expect_error(
+  expect_snapshot(
+    error = TRUE,
     predict(wf_fit, new_data = lung, type = "numeric")
   )
 })
@@ -259,7 +262,8 @@ test_that("can `predict()` a censored workflow with a recipe", {
     list(c(".eval_time", ".pred_survival"))
   )
 
-  expect_error(
+  expect_snapshot(
+    error = TRUE,
     predict(wf_fit, new_data = lung, type = "numeric")
   )
 })

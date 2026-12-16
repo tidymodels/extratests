@@ -32,7 +32,8 @@ test_that('stan_glm execution', {
   skip_if_not_installed("rstanarm")
   skip_on_cran()
 
-  expect_error(
+  expect_snapshot(
+    error = TRUE,
     res <- fit(
       lc_basic,
       funded_amnt ~ term,
@@ -41,7 +42,8 @@ test_that('stan_glm execution', {
     )
   )
 
-  expect_error(
+  expect_snapshot(
+    error = TRUE,
     fit_xy(
       lc_basic,
       control = caught_ctrl,

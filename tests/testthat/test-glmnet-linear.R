@@ -20,7 +20,8 @@ test_that('glmnet execution error', {
   # this error/test is not glmnet-specific,
   # the error comes from `parsnip::.convert_form_to_xy_fit()`
   hpc_bad_form <- as.formula(class ~ nonexistent_variable)
-  expect_error(
+  expect_snapshot(
+    error = TRUE,
     fit(
       hpc_basic,
       hpc_bad_form,

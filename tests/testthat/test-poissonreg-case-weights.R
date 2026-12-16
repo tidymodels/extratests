@@ -14,13 +14,12 @@ test_that('poisson_reg - glm case weights', {
 
   dat <- make_biochem_wts()
 
-  expect_error(
+  expect_no_error(
     {
       wt_fit <-
         poisson_reg() %>%
         fit(art ~ ., data = dat$full, case_weights = dat$wts)
-    },
-    regexp = NA
+    }
   )
 
   sub_fit <-
@@ -35,14 +34,13 @@ test_that('poisson_reg - hurdle case weights', {
 
   dat <- make_biochem_wts()
 
-  expect_error(
+  expect_no_error(
     {
       wt_fit <-
         poisson_reg() %>%
         set_engine("hurdle") %>%
         fit(art ~ ., data = dat$full, case_weights = dat$wts)
-    },
-    regexp = NA
+    }
   )
 
   sub_fit <-
@@ -58,14 +56,13 @@ test_that('poisson_reg - zeroinfl case weights', {
 
   dat <- make_biochem_wts()
 
-  expect_error(
+  expect_no_error(
     {
       wt_fit <-
         poisson_reg() %>%
         set_engine("zeroinfl") %>%
         fit(art ~ ., data = dat$full, case_weights = dat$wts)
-    },
-    regexp = NA
+    }
   )
 
   sub_fit <-
@@ -81,14 +78,13 @@ test_that('poisson_reg - glmnet case weights', {
 
   dat <- make_biochem_wts()
 
-  expect_error(
+  expect_no_error(
     {
       wt_fit <-
         poisson_reg(penalty = 0.001) %>%
         set_engine("glmnet", path_values = 10^(-4:-1)) %>%
         fit(art ~ ., data = dat$full, case_weights = dat$wts)
-    },
-    regexp = NA
+    }
   )
 
   unwt_fit <-
@@ -107,14 +103,13 @@ test_that('poisson_reg - stan case weights', {
 
   dat <- make_biochem_wts()
 
-  expect_error(
+  expect_no_error(
     {
       wt_fit <-
         poisson_reg() %>%
         set_engine("stan", seed = 1, refresh = 0) %>%
         fit(art ~ ., data = dat$full, case_weights = dat$wts)
-    },
-    regexp = NA
+    }
   )
 
   unwt_fit <-

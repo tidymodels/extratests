@@ -22,17 +22,15 @@ test_that("glmnet execution and model object", {
   exp_fit <- glmnet::glmnet(x = hpc_x, y = hpc_y, family = "multinomial")
 
   mr_spec <- multinom_reg(penalty = 0.1) %>% set_engine("glmnet")
-  expect_error(
+  expect_no_error(
     f_fit <- fit(
       mr_spec,
       class ~ protocol + log(compounds) + input_fields,
       data = hpc_data
-    ),
-    NA
+    )
   )
-  expect_error(
-    xy_fit <- fit_xy(mr_spec, x = hpc_x, y = hpc_y),
-    NA
+  expect_no_error(
+    xy_fit <- fit_xy(mr_spec, x = hpc_x, y = hpc_y)
   )
 
   expect_identical(f_fit$fit, xy_fit$fit)
@@ -424,32 +422,28 @@ test_that("multi_predict() with default or single penalty value", {
   )
 
   # Can deal with single penalty value
-  expect_error(
+  expect_no_error(
     multi_predict(
       xy_fit,
       new_data = hpc[rows, 1:4],
       penalty = 0.1,
       type = "class"
-    ),
-    NA
+    )
   )
-  expect_error(
+  expect_no_error(
     multi_predict(
       xy_fit,
       new_data = hpc[rows, 1:4],
       penalty = 0.1,
       type = "prob"
-    ),
-    NA
+    )
   )
   # Can predict with default penalty. See #108
-  expect_error(
-    multi_predict(xy_fit, new_data = hpc[rows, 1:4], type = "class"),
-    NA
+  expect_no_error(
+    multi_predict(xy_fit, new_data = hpc[rows, 1:4], type = "class")
   )
-  expect_error(
-    multi_predict(xy_fit, new_data = hpc[rows, 1:4], type = "prob"),
-    NA
+  expect_no_error(
+    multi_predict(xy_fit, new_data = hpc[rows, 1:4], type = "prob")
   )
 
   skip_if(packageVersion("parsnip") < "1.0.4.9002")

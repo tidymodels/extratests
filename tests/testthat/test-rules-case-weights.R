@@ -16,15 +16,14 @@ test_that('C5_rules - C50 case weights', {
   wts <- order(-two_class_dat$B)
   wts <- importance_weights(wts)
 
-  expect_error(
+  expect_no_error(
     {
       wt_fit <-
         C5_rules(trees = 5) %>%
         set_engine("C5.0") %>%
         set_mode("classification") %>%
         fit(Class ~ ., data = two_class_dat, case_weights = wts)
-    },
-    regexp = NA
+    }
   )
 
   unwt_fit <-
@@ -45,15 +44,14 @@ test_that('cubist case weights', {
 
   dat <- make_ames_wts()
 
-  expect_error(
+  expect_no_error(
     wt_fit <-
       cubist_rules() %>%
       fit(
         Sale_Price ~ Longitude + Latitude,
         data = dat$full,
         case_weights = dat$wts
-      ),
-    regexp = NA
+      )
   )
 
   unwt_fit <-

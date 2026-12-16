@@ -18,7 +18,7 @@ test_that("linear_reg - spark case weights", {
     overwrite = TRUE
   )
 
-  expect_error(
+  expect_no_error(
     {
       wt_fit <-
         linear_reg() %>%
@@ -28,8 +28,7 @@ test_that("linear_reg - spark case weights", {
           data = mtcars_wts,
           case_weights = "wts"
         )
-    },
-    regexp = NA
+    }
   )
 
   sub_fit <-
@@ -59,7 +58,7 @@ test_that("logistic_reg - spark case weights", {
     overwrite = TRUE
   )
 
-  expect_error(
+  expect_no_error(
     {
       wt_fit <-
         logistic_reg() %>%
@@ -69,8 +68,7 @@ test_that("logistic_reg - spark case weights", {
           data = two_class_dat_wts,
           case_weights = "wts"
         )
-    },
-    regexp = NA
+    }
   )
 
   sub_fit <-
@@ -100,7 +98,7 @@ test_that("multinom_reg - spark case weights", {
     overwrite = TRUE
   )
 
-  expect_error(
+  expect_no_error(
     {
       wt_fit <-
         multinom_reg() %>%
@@ -110,8 +108,7 @@ test_that("multinom_reg - spark case weights", {
           data = penguin_wts,
           case_weights = "wts"
         )
-    },
-    regexp = NA
+    }
   )
 
   sub_fit <-

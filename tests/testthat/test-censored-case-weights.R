@@ -23,15 +23,14 @@ test_that('proportional_hazards - survival censored case weights', {
   wts <- runif(nrow(dat))
   wts <- importance_weights(wts)
 
-  expect_error(
+  expect_no_error(
     {
       wt_fit <-
         proportional_hazards() %>%
         set_engine("survival") %>%
         set_mode("censored regression") %>%
         fit(Surv(time, event) ~ ., data = dat, case_weights = wts)
-    },
-    regexp = NA
+    }
   )
 
   expect_identical(wt_fit$fit$weights, as.vector(wts))
@@ -42,15 +41,14 @@ test_that('proportional_hazards - glmnet censored case weights', {
 
   dat <- make_cens_wts()
 
-  expect_error(
+  expect_no_error(
     {
       wt_fit <-
         proportional_hazards(penalty = 0.1) %>%
         set_engine("glmnet", cox.ties = "efron") %>%
         set_mode("censored regression") %>%
         fit(Surv(time, event) ~ ., data = dat$full, case_weights = dat$wts)
-    },
-    regexp = NA
+    }
   )
 
   unwt_fit <-
