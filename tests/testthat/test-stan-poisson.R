@@ -78,7 +78,7 @@ test_that('stan prediction', {
     control = quiet_ctrl
   )
 
-  expect_identical(
+  expect_equal(
     stan_pred,
     predict(res_xy, seniors[1:5, 1:3])$.pred,
     tolerance = 0.001
@@ -90,7 +90,7 @@ test_that('stan prediction', {
     data = seniors,
     control = quiet_ctrl
   )
-  expect_identical(
+  expect_equal(
     stan_pred,
     predict(res_form, seniors[1:5, ])$.pred,
     tolerance = 0.001
@@ -134,26 +134,26 @@ test_that('stan intervals', {
   pi_lower <- c(483, 676, 244, 340, 71)
   pi_upper <- c(595, 808, 320, 433, 112)
 
-  expect_identical(
+  expect_equal(
     confidence_parsnip$.pred_lower,
     ci_lower,
     tolerance = 1e-2,
     ignore_attr = TRUE
   )
-  expect_identical(
+  expect_equal(
     confidence_parsnip$.pred_upper,
     ci_upper,
     tolerance = 1e-2,
     ignore_attr = TRUE
   )
 
-  expect_identical(
+  expect_equal(
     prediction_parsnip$.pred_lower,
     pi_lower,
     tolerance = 1e-2,
     ignore_attr = TRUE
   )
-  expect_identical(
+  expect_equal(
     prediction_parsnip$.pred_upper,
     pi_upper,
     tolerance = 1e-2,
