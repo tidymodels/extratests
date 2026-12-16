@@ -65,7 +65,7 @@ test_that("Bayesian tuning survival models with static metric", {
 
   # test structure of results --------------------------------------------------
 
-  expect_false(".eval_time" %in% names(bayes_static_res$.metrics[[1]]))
+  expect_disjoint(".eval_time", names(bayes_static_res$.metrics[[1]]))
   expect_named(
     bayes_static_res$.predictions[[1]],
     c(".pred_time", ".row", "event_time", "tree_depth", ".config"),
@@ -207,7 +207,7 @@ test_that("Bayesian tuning survival models with integrated metric", {
 
   # test structure of results --------------------------------------------------
 
-  expect_false(".eval_time" %in% names(bayes_integrated_res$.metrics[[1]]))
+  expect_disjoint(".eval_time", names(bayes_integrated_res$.metrics[[1]]))
   expect_named(
     bayes_integrated_res$.predictions[[1]],
     c(".pred", ".row", "event_time", "tree_depth", ".config"),
@@ -540,7 +540,7 @@ test_that("Bayesian tuning survival models with linear_pred metric", {
 
   # test structure of results --------------------------------------------------
 
-  expect_false(".eval_time" %in% names(bayes_linpred_res$.metrics[[1]]))
+  expect_disjoint(".eval_time", names(bayes_linpred_res$.metrics[[1]]))
   expect_named(
     bayes_linpred_res$.predictions[[1]],
     c(".pred_linear_pred", ".row", "event_time", "penalty", ".config"),
@@ -563,7 +563,7 @@ test_that("Bayesian tuning survival models with linear_pred metric", {
 
   expect_identical(nrow(metric_sum), 5L)
   expect_ptype(metric_sum, exp_metric_sum)
-  expect_true(all(metric_sum$.metric == "royston_survival"))
+  expect_all_equal(metric_sum$.metric, "royston_survival")
 })
 
 
@@ -840,7 +840,7 @@ test_that("Bayesian tuning survival models with mixture of metric types includin
 
   # test structure of results --------------------------------------------------
 
-  expect_true(".eval_time" %in% names(bayes_mixed_res$.metrics[[1]]))
+  expect_in(".eval_time", names(bayes_mixed_res$.metrics[[1]]))
   expect_named(
     bayes_mixed_res$.predictions[[1]],
     c(
@@ -861,5 +861,5 @@ test_that("Bayesian tuning survival models with mixture of metric types includin
   num_metrics <- length(time_points) + 3L
 
   expect_identical(nrow(metric_sum), 5L * num_metrics)
-  expect_true("royston_survival" %in% metric_sum$.metric)
+  expect_in("royston_survival", metric_sum$.metric)
 })

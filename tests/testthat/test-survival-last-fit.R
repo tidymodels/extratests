@@ -44,7 +44,7 @@ test_that("last fit for survival models with static metric", {
     c("splits", "id", ".metrics", ".notes", ".predictions", ".workflow"),
     ignore.order = TRUE
   )
-  expect_false(".eval_time" %in% names(rs_static_res$.metrics[[1]]))
+  expect_disjoint(".eval_time", names(rs_static_res$.metrics[[1]]))
   expect_named(
     rs_static_res$.predictions[[1]],
     c(".pred_time", ".row", "event_time", ".config"),
@@ -125,7 +125,7 @@ test_that("last fit for survival models with integrated metric", {
     c("splits", "id", ".metrics", ".notes", ".predictions", ".workflow"),
     ignore.order = TRUE
   )
-  expect_false(".eval_time" %in% names(rs_integrated_res$.metrics[[1]]))
+  expect_disjoint(".eval_time", names(rs_integrated_res$.metrics[[1]]))
   expect_named(
     rs_integrated_res$.predictions[[1]],
     c(".pred", ".row", "event_time", ".config"),
@@ -331,7 +331,7 @@ test_that("last fit for survival models with linear_pred metric", {
     c("splits", "id", ".metrics", ".notes", ".predictions", ".workflow"),
     ignore.order = TRUE
   )
-  expect_false(".eval_time" %in% names(rs_linpred_res$.metrics[[1]]))
+  expect_disjoint(".eval_time", names(rs_linpred_res$.metrics[[1]]))
   expect_named(
     rs_linpred_res$.predictions[[1]],
     c(".pred_linear_pred", ".row", "event_time", ".config"),
@@ -352,7 +352,7 @@ test_that("last fit for survival models with linear_pred metric", {
 
   expect_identical(nrow(metric_sum), 1L)
   expect_ptype(metric_sum, exp_metric_sum)
-  expect_true(all(metric_sum$.metric == "royston_survival"))
+  expect_all_equal(metric_sum$.metric, "royston_survival")
 
   # test prediction collection -------------------------------------------------
 

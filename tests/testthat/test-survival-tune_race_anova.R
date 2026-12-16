@@ -61,7 +61,7 @@ test_that("race tuning (anova) survival models with static metric", {
 
   # test structure of results --------------------------------------------------
 
-  expect_false(".eval_time" %in% names(aov_static_res$.metrics[[1]]))
+  expect_disjoint(".eval_time", names(aov_static_res$.metrics[[1]]))
 
   expect_named(
     aov_static_res$.predictions[[1]],
@@ -263,7 +263,7 @@ test_that("race tuning (anova) survival models with integrated metric", {
 
   # test structure of results --------------------------------------------------
 
-  expect_false(".eval_time" %in% names(aov_integrated_res$.metrics[[1]]))
+  expect_disjoint(".eval_time", names(aov_integrated_res$.metrics[[1]]))
 
   expect_named(
     aov_integrated_res$.predictions[[1]],
@@ -500,10 +500,11 @@ test_that("race tuning (anova) survival models with dynamic metrics", {
 
   # TODO add a test for checking the evaluation time in this message:
   # https://github.com/tidymodels/finetune/issues/81
-  expect_true(any(grepl(
+  expect_match(
+    aov_dyn_output,
     "Racing will minimize the brier_survival metric at time",
-    aov_dyn_output
-  )))
+    all = FALSE
+  )
 
   # test structure of results --------------------------------------------------
 
@@ -733,7 +734,7 @@ test_that("race tuning (anova) survival models with linear_pred metric", {
 
   # test structure of results --------------------------------------------------
 
-  expect_false(".eval_time" %in% names(aov_linpred_res$.metrics[[1]]))
+  expect_disjoint(".eval_time", names(aov_linpred_res$.metrics[[1]]))
   expect_named(
     aov_linpred_res$.predictions[[1]],
     c(".pred_linear_pred", ".row", "penalty", "event_time", ".config"),
@@ -760,7 +761,7 @@ test_that("race tuning (anova) survival models with linear_pred metric", {
 
   expect_identical(nrow(aov_finished), nrow(metric_aov_sum))
   expect_ptype(metric_aov_sum, exp_metric_sum)
-  expect_true(all(metric_aov_sum$.metric == "royston_survival"))
+  expect_all_equal(metric_aov_sum$.metric, "royston_survival")
 })
 
 test_that("race tuning (anova) survival models with mixture of metric types", {
@@ -836,10 +837,11 @@ test_that("race tuning (anova) survival models with mixture of metric types", {
     )$cost_complexity
   )
 
-  expect_true(any(grepl(
+  expect_match(
+    aov_mixed_output,
     "Racing will minimize the brier_survival metric at time 10",
-    aov_mixed_output
-  )))
+    all = FALSE
+  )
   expect_lt(length(num_final_aov), nrow(grid_winner))
 
   # test structure of results --------------------------------------------------
@@ -1203,7 +1205,7 @@ test_that("race tuning (anova) survival models mixture of metric types including
 
   # test structure of results --------------------------------------------------
 
-  expect_true(".eval_time" %in% names(aov_mixed_res$.metrics[[1]]))
+  expect_in(".eval_time", names(aov_mixed_res$.metrics[[1]]))
   expect_named(
     aov_mixed_res$.predictions[[1]],
     c(
@@ -1230,7 +1232,7 @@ test_that("race tuning (anova) survival models mixture of metric types including
   num_metrics <- length(time_points) + 3L
 
   expect_identical(nrow(aov_finished) * num_metrics, nrow(metric_aov_sum))
-  expect_true("royston_survival" %in% metric_aov_sum$.metric)
+  expect_in("royston_survival", metric_aov_sum$.metric)
   expect_identical(
     sum(is.na(metric_aov_sum$.eval_time)),
     3L * nrow(aov_finished)
