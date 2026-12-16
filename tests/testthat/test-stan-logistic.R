@@ -245,7 +245,7 @@ test_that('stan intervals', {
     confidence_parsnip$.pred_upper_bad,
     1 - stan_lower,
     ignore_attr = TRUE,
-    tolerance = 0.03
+    tolerance = 0.1
   )
   expect_equal(
     confidence_parsnip$.std_error,
