@@ -76,7 +76,7 @@ test_that("sim annealing tuning survival models with static metric", {
 
   # test structure of results --------------------------------------------------
 
-  expect_false(".eval_time" %in% names(sa_static_res$.metrics[[1]]))
+  expect_disjoint(".eval_time", names(sa_static_res$.metrics[[1]]))
   expect_named(
     sa_static_res$.predictions[[1]],
     c(".pred_time", ".row", "trees", "event_time", ".config"),
@@ -230,7 +230,7 @@ test_that("sim annealing tuning survival models with integrated metric", {
 
   # test structure of results --------------------------------------------------
 
-  expect_false(".eval_time" %in% names(sa_integrated_res$.metrics[[1]]))
+  expect_disjoint(".eval_time", names(sa_integrated_res$.metrics[[1]]))
   expect_named(
     sa_integrated_res$.predictions[[1]],
     c(".pred", ".row", "trees", "event_time", ".config"),
@@ -398,7 +398,7 @@ test_that("sim annealing tuning survival models with linear_pred metric", {
 
   # test structure of results --------------------------------------------------
 
-  expect_false(".eval_time" %in% names(sa_linpred_res$.metrics[[1]]))
+  expect_disjoint(".eval_time", names(sa_linpred_res$.metrics[[1]]))
   expect_named(
     sa_linpred_res$.predictions[[1]],
     c(".pred_linear_pred", ".row", "penalty", "event_time", ".config"),
@@ -421,7 +421,7 @@ test_that("sim annealing tuning survival models with linear_pred metric", {
 
   expect_identical(nrow(metric_sum), 5L)
   expect_ptype(metric_sum, exp_metric_sum)
-  expect_true(all(metric_sum$.metric == "royston_survival"))
+  expect_all_equal(metric_sum$.metric, "royston_survival")
 })
 
 test_that("sim annealing tuning survival models with dynamic metric", {
@@ -905,7 +905,7 @@ test_that("sim annealing tuning survival models mixture of metric types includin
 
   # test structure of results --------------------------------------------------
 
-  expect_true(".eval_time" %in% names(sa_mixed_res$.metrics[[1]]))
+  expect_in(".eval_time", names(sa_mixed_res$.metrics[[1]]))
   expect_named(
     sa_mixed_res$.predictions[[1]],
     c(
@@ -930,7 +930,7 @@ test_that("sim annealing tuning survival models mixture of metric types includin
     nrow(metric_sum),
     (grid_size * length(time_points)) + grid_size * 3L
   )
-  expect_true("royston_survival" %in% metric_sum$.metric)
+  expect_in("royston_survival", metric_sum$.metric)
   expect_identical(sum(is.na(metric_sum$.eval_time)), 3L * grid_size)
 
   # test prediction collection -------------------------------------------------

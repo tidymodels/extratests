@@ -116,7 +116,7 @@ test_that("resampling survival models with static metric", {
 
   wflow_set_mtrcs <- collect_metrics(wflow_set_fit_stc)
 
-  expect_false(".eval_time" %in% names(wflow_set_mtrcs))
+  expect_disjoint(".eval_time", names(wflow_set_mtrcs))
   expect_identical(nrow(wflow_set_mtrcs), 2L)
   expect_all_equal(wflow_set_mtrcs$.metric, "concordance_survival")
 
@@ -231,7 +231,7 @@ test_that("resampling survival models with integrated metric", {
 
   wflow_set_mtrcs <- collect_metrics(wflow_set_fit_stc)
 
-  expect_false(".eval_time" %in% names(wflow_set_mtrcs))
+  expect_disjoint(".eval_time", names(wflow_set_mtrcs))
   expect_identical(nrow(wflow_set_mtrcs), 2L)
   expect_all_equal(wflow_set_mtrcs$.metric, "brier_survival_integrated")
 
@@ -475,9 +475,9 @@ test_that("resampling survival models with linear_pred metric", {
 
   wflow_set_mtrcs <- collect_metrics(wflow_set_fit_linpred)
 
-  expect_false(".eval_time" %in% names(wflow_set_mtrcs))
+  expect_disjoint(".eval_time", names(wflow_set_mtrcs))
   expect_identical(nrow(wflow_set_mtrcs), 2L)
-  expect_true(all(wflow_set_mtrcs$.metric == "royston_survival"))
+  expect_all_equal(wflow_set_mtrcs$.metric, "royston_survival")
 
   exp_metric_sum <-
     tibble(
@@ -718,7 +718,7 @@ test_that("resampling survival models mixture of metric types including linear_p
 
   wflow_set_mtrcs <- collect_metrics(wflow_set_fit_mix)
 
-  expect_true(".eval_time" %in% names(wflow_set_mtrcs))
+  expect_in(".eval_time", names(wflow_set_mtrcs))
   num_metrics <- length(time_points) + 3L
   expect_identical(nrow(wflow_set_mtrcs), 2L * num_metrics)
   expect_identical(sum(is.na(wflow_set_mtrcs$.eval_time)), 6L)

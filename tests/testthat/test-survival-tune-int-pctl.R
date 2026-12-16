@@ -260,7 +260,7 @@ test_that("percentile internals for survival models with linear pred metric", {
 
   expect_ptype(linpred_int, exp_ptype)
   expect_identical(nrow(linpred_int), 1L)
-  expect_true(all(linpred_int$.metric == "royston_survival"))
+  expect_all_equal(linpred_int$.metric, "royston_survival")
 
   # make sure `alpha` works
   set.seed(1)

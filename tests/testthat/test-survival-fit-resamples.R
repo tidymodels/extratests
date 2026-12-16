@@ -62,7 +62,7 @@ test_that("resampling survival models with static metric", {
 
   # test structure of results --------------------------------------------------
 
-  expect_false(".eval_time" %in% names(rs_static_res$.metrics[[1]]))
+  expect_disjoint(".eval_time", names(rs_static_res$.metrics[[1]]))
   expect_named(
     rs_static_res$.predictions[[1]],
     c(".pred_time", ".row", "event_time", ".config"),
@@ -161,7 +161,7 @@ test_that("resampling survival models with integrated metric", {
 
   # test structure of results --------------------------------------------------
 
-  expect_false(".eval_time" %in% names(rs_integrated_res$.metrics[[1]]))
+  expect_disjoint(".eval_time", names(rs_integrated_res$.metrics[[1]]))
   expect_named(
     rs_integrated_res$.predictions[[1]],
     c(".pred", ".row", "event_time", ".config"),
@@ -408,7 +408,7 @@ test_that("resampling survival models with linear_pred metric", {
 
   # test structure of results --------------------------------------------------
 
-  expect_false(".eval_time" %in% names(rs_linpred_res$.metrics[[1]]))
+  expect_disjoint(".eval_time", names(rs_linpred_res$.metrics[[1]]))
   expect_named(
     rs_linpred_res$.predictions[[1]],
     c(".pred_linear_pred", ".row", "event_time", ".config"),
@@ -430,7 +430,7 @@ test_that("resampling survival models with linear_pred metric", {
 
   expect_identical(nrow(metric_sum), 1L)
   expect_ptype(metric_sum, exp_metric_sum)
-  expect_true(all(metric_sum$.metric == "royston_survival"))
+  expect_all_equal(metric_sum$.metric, "royston_survival")
 
   metric_all <- collect_metrics(rs_linpred_res, summarize = FALSE)
   exp_metric_all <-
@@ -444,7 +444,7 @@ test_that("resampling survival models with linear_pred metric", {
 
   expect_identical(nrow(metric_all), 10L)
   expect_ptype(metric_all, exp_metric_all)
-  expect_true(all(metric_all$.metric == "royston_survival"))
+  expect_all_equal(metric_all$.metric, "royston_survival")
 
   # test prediction collection -------------------------------------------------
 
@@ -673,7 +673,7 @@ test_that("resampling survival models mixture of metric types including linear_p
 
   # test structure of results --------------------------------------------------
 
-  expect_true(".eval_time" %in% names(rs_mixed_res$.metrics[[1]]))
+  expect_in(".eval_time", names(rs_mixed_res$.metrics[[1]]))
   expect_named(
     rs_mixed_res$.predictions[[1]],
     c(

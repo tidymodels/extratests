@@ -50,7 +50,7 @@ test_that("grid tuning survival models with static metric", {
 
   # test structure of results --------------------------------------------------
 
-  expect_false(".eval_time" %in% names(grid_static_res$.metrics[[1]]))
+  expect_disjoint(".eval_time", names(grid_static_res$.metrics[[1]]))
   expect_named(
     grid_static_res$.predictions[[1]],
     c(".pred_time", ".row", "penalty", "event_time", ".config"),
@@ -180,7 +180,7 @@ test_that("grid tuning survival models with integrated metric", {
 
   # test structure of results --------------------------------------------------
 
-  expect_false(".eval_time" %in% names(grid_integrated_res$.metrics[[1]]))
+  expect_disjoint(".eval_time", names(grid_integrated_res$.metrics[[1]]))
   expect_named(
     grid_integrated_res$.predictions[[1]],
     c(".pred", ".row", "penalty", "event_time", ".config"),
@@ -492,7 +492,7 @@ test_that("grid tuning survival models with linear_pred metric", {
 
   # test structure of results --------------------------------------------------
 
-  expect_false(".eval_time" %in% names(grid_linpred_res$.metrics[[1]]))
+  expect_disjoint(".eval_time", names(grid_linpred_res$.metrics[[1]]))
   expect_named(
     grid_linpred_res$.predictions[[1]],
     c(".pred_linear_pred", ".row", "penalty", "event_time", ".config"),
@@ -514,7 +514,7 @@ test_that("grid tuning survival models with linear_pred metric", {
 
   expect_identical(nrow(metric_sum), 3L)
   expect_ptype(metric_sum, exp_metric_sum)
-  expect_true(all(metric_sum$.metric == "royston_survival"))
+  expect_all_equal(metric_sum$.metric, "royston_survival")
 
   metric_all <- collect_metrics(grid_linpred_res, summarize = FALSE)
   exp_metric_all <- tibble(
@@ -528,7 +528,7 @@ test_that("grid tuning survival models with linear_pred metric", {
 
   expect_identical(nrow(metric_all), 30L)
   expect_ptype(metric_all, exp_metric_all)
-  expect_true(all(metric_all$.metric == "royston_survival"))
+  expect_all_equal(metric_all$.metric, "royston_survival")
 
   # test prediction collection -------------------------------------------------
 

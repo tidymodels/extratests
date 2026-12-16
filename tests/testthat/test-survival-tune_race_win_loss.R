@@ -58,7 +58,7 @@ test_that("race tuning (win_loss) survival models with static metric", {
 
   # test structure of results --------------------------------------------------
 
-  expect_false(".eval_time" %in% names(wl_static_res$.metrics[[1]]))
+  expect_disjoint(".eval_time", names(wl_static_res$.metrics[[1]]))
 
   expect_named(
     wl_static_res$.predictions[[1]],
@@ -259,7 +259,7 @@ test_that("race tuning (win_loss) survival models with integrated metric", {
   })
   # test structure of results --------------------------------------------------
 
-  expect_false(".eval_time" %in% names(wl_integrated_res$.metrics[[1]]))
+  expect_disjoint(".eval_time", names(wl_integrated_res$.metrics[[1]]))
 
   expect_named(
     wl_integrated_res$.predictions[[1]],
@@ -709,7 +709,7 @@ test_that("race tuning (win_loss) survival models with linear_pred metric", {
 
   # test structure of results --------------------------------------------------
 
-  expect_false(".eval_time" %in% names(wl_linpred_res$.metrics[[1]]))
+  expect_disjoint(".eval_time", names(wl_linpred_res$.metrics[[1]]))
   expect_named(
     wl_linpred_res$.predictions[[1]],
     c(".pred_linear_pred", ".row", "penalty", "event_time", ".config"),
@@ -736,7 +736,7 @@ test_that("race tuning (win_loss) survival models with linear_pred metric", {
 
   expect_identical(nrow(wl_finished), nrow(metric_wl_sum))
   expect_ptype(metric_wl_sum, exp_metric_sum)
-  expect_true(all(metric_wl_sum$.metric == "royston_survival"))
+  expect_all_equal(metric_wl_sum$.metric, "royston_survival")
 })
 
 test_that("race tuning (win_loss) survival models with mixture of metric types", {
@@ -1166,7 +1166,7 @@ test_that("race tuning (win_loss) survival models mixture of metric types includ
 
   # test structure of results --------------------------------------------------
 
-  expect_true(".eval_time" %in% names(wl_mixed_res$.metrics[[1]]))
+  expect_in(".eval_time", names(wl_mixed_res$.metrics[[1]]))
   expect_named(
     wl_mixed_res$.predictions[[1]],
     c(
@@ -1193,7 +1193,7 @@ test_that("race tuning (win_loss) survival models mixture of metric types includ
   num_metrics <- length(time_points) + 3L
 
   expect_identical(nrow(wl_finished) * num_metrics, nrow(metric_wl_sum))
-  expect_true("royston_survival" %in% metric_wl_sum$.metric)
+  expect_in("royston_survival", metric_wl_sum$.metric)
   expect_identical(sum(is.na(metric_wl_sum$.eval_time)), 3L * nrow(wl_finished))
 
   # test prediction collection -------------------------------------------------
