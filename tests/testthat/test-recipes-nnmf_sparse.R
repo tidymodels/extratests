@@ -3,8 +3,6 @@ library(recipes)
 suppressPackageStartupMessages(library(Matrix)) # Waiting for fix in RcppML
 
 test_that('Correct values', {
-  skip_if_not_installed("recipes", "0.1.17.9001")
-
   rec <- recipe(Species ~ ., data = iris) %>%
     step_nnmf_sparse(all_predictors(), seed = 2432)
 
@@ -30,8 +28,6 @@ test_that('Correct values', {
 })
 
 test_that('No NNF', {
-  skip_if_not_installed("recipes", "0.1.17.9001")
-
   rec <- recipe(Species ~ ., data = iris) %>%
     step_nnmf_sparse(all_predictors(), seed = 2432, num_comp = 0) %>%
     prep()
@@ -46,7 +42,6 @@ test_that('No NNF', {
 })
 
 test_that('tunable', {
-  skip_if_not_installed("recipes", "0.1.17.9001")
   rec <-
     recipe(~., data = iris) %>%
     step_nnmf_sparse(all_predictors())
@@ -62,8 +57,6 @@ test_that('tunable', {
 })
 
 test_that('keep_original_cols works', {
-  skip_if_not_installed("recipes", "0.1.17.9001")
-
   rec <- recipe(Species ~ ., data = iris) %>%
     step_nnmf_sparse(all_predictors(), seed = 2432, keep_original_cols = TRUE)
 
@@ -85,14 +78,11 @@ test_that('keep_original_cols works', {
 })
 
 test_that('can prep recipes with no keep_original_cols', {
-  skip_if_not_installed("recipes", "0.1.17.9001")
-
   rec <- recipe(Species ~ ., data = iris) %>%
     step_nnmf_sparse(all_predictors(), seed = 2432)
 
   rec$steps[[1]]$keep_original_cols <- NULL
 
-  skip_if_not_installed("recipes", minimum_version = "1.0.8.9000")
   expect_snapshot(nnmf_trained <- prep(rec, training = iris, verbose = FALSE))
 
   expect_no_error(
@@ -101,8 +91,6 @@ test_that('can prep recipes with no keep_original_cols', {
 })
 
 test_that('tidy method', {
-  skip_if_not_installed("recipes", "1.0.6.9000")
-
   set.seed(1)
   rec <- recipe(~., data = mtcars) %>%
     step_nnmf_sparse(disp, wt, id = "test", seed = 1)

@@ -85,7 +85,6 @@ test_that("show_best with censored data - dynamic metric - bayes", {
 test_that("show_best with censored data - static metric - anova racing", {
   skip_if_not_installed("parsnip", minimum_version = "1.1.1.9007")
   skip_if_not_installed("tune", minimum_version = "1.2.1.9000")
-  skip_if_not_installed("finetune", minimum_version = "1.1.0.9004")
   skip_if_not_installed("censored", minimum_version = "0.3.5.9000")
 
   obj <- make_churn_cens_objects()
@@ -138,7 +137,6 @@ test_that("show_best with censored data - static metric - anova racing", {
 test_that("show_best with censored data - static metric (+dyn) - W/L racing", {
   skip_if_not_installed("parsnip", minimum_version = "1.1.1.9007")
   skip_if_not_installed("tune", minimum_version = "1.2.1.9000")
-  skip_if_not_installed("finetune", minimum_version = "1.1.0.9004")
   skip_if_not_installed("censored", minimum_version = "0.3.5.9000")
 
   obj <- make_churn_cens_objects()
@@ -195,7 +193,6 @@ test_that("show_best with censored data - static metric (+dyn) - W/L racing", {
 test_that("show_best with censored data - dyn metric (+stc) - W/L racing", {
   skip_if_not_installed("parsnip", minimum_version = "1.1.1.9007")
   skip_if_not_installed("tune", minimum_version = "1.2.1.9000")
-  skip_if_not_installed("finetune", minimum_version = "1.1.0.9004")
   skip_if_not_installed("censored", minimum_version = "0.3.5.9000")
 
   obj <- make_churn_cens_objects()
@@ -263,7 +260,6 @@ test_that("show_best with censored data - linpred metric (+stc) - SA", {
   skip_if_not_installed("parsnip", minimum_version = "1.1.1.9007")
   skip_if_not_installed("tune", minimum_version = "2.0.1.9001")
   skip_if_not_installed("yardstick", minimum_version = "1.3.2.9000")
-  skip_if_not_installed("finetune", minimum_version = "1.1.0.9006")
 
   obj <- make_churn_cens_objects()
   suppressPackageStartupMessages(library("finetune"))

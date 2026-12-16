@@ -142,7 +142,6 @@ test_that("percentile internals for survival models with dynamic metrics", {
   skip_if_not_installed("censored", minimum_version = "0.2.0.9000")
   skip_if_not_installed("tune", minimum_version = "1.1.2.9013")
   skip_if_not_installed("yardstick", minimum_version = "1.3.0")
-  skip_if_not_installed("finetune", minimum_version = "1.1.0.9005")
 
   # standard setup start -------------------------------------------------------
 

@@ -1,9 +1,6 @@
 # theses are needed for all case-weights tests
 skip_if_not_installed("parsnip", "1.6.0.9001")
-skip_if_not_installed("hardhat", "1.2.0")
 skip_if_not_installed("yardstick", "1.0.0")
-skip_if_not_installed("workflows", "1.0.0")
-skip_if_not_installed("recipes", "1.0.0")
 
 # load all extension packages to register the engines
 suppressPackageStartupMessages(library(discrim))

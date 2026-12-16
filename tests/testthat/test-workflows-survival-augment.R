@@ -2,7 +2,6 @@ test_that("augment survival workflows with eval_time", {
   skip_if_not_installed("prodlim")
   skip_if_not_installed("glmnet")
   skip_if_not_installed("parsnip", minimum_version = "1.1.0.9002")
-  skip_if_not_installed("workflows", minimum_version = "1.1.3.9000")
 
   library(tidymodels)
   library(censored)
