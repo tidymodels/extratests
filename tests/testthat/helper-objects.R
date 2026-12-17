@@ -21,47 +21,68 @@ run_glmnet <- utils::compareVersion("3.6.0", as.character(getRversion())) > 0
 
 ## --------------------------- Spark -------------------------------------------
 
+# The dedicated spark workflow sets `REQUIRE_SPARK=true`. There, a missing
+# Spark install or a failed connection is an error instead of a skip, so the
+# job can't pass without running any Spark tests.
+require_spark <- function() {
+  isTRUE(as.logical(Sys.getenv("REQUIRE_SPARK", unset = "false")))
+}
+
 skip_if_no_spark <- function() {
-  skip <- NULL
   test_spark <- as.logical(Sys.getenv("TEST_SPARK", unset = TRUE))
   if (!isTRUE(test_spark)) {
-    skip <- TRUE
-  }
-  if (is.null(skip)) {
-    if (spark_not_installed()) {
-      skip <- TRUE
-    } else {
-      if (is.null(spark_test_connection())) {
-        skip <- TRUE
-      }
+    if (require_spark()) {
+      stop("REQUIRE_SPARK is set but TEST_SPARK is false.", call. = FALSE)
     }
-  }
-  if (skip %||% FALSE) {
     skip("Skipping Spark related tests")
-  } else {
-    return(invisible())
   }
+
+  if (spark_not_installed()) {
+    if (require_spark()) {
+      stop(
+        "REQUIRE_SPARK is set but Spark ",
+        spark_test_version(),
+        " is not installed.",
+        call. = FALSE
+      )
+    }
+    skip("Skipping Spark related tests (Spark not installed)")
+  }
+
+  if (is.null(spark_test_connection())) {
+    skip("Skipping Spark related tests (could not connect)")
+  }
+
+  invisible()
+}
+
+spark_test_version <- function() {
+  Sys.getenv("SPARK_VERSION", unset = "3.5.7")
 }
 
 spark_not_installed <- function() {
-  need_install <- purrr:::quietly(sparklyr::spark_install_find)()
-  if (inherits(need_install, "try-error")) {
-    need_install <- TRUE
-  } else {
-    need_install <- !isTRUE(need_install$result$installed)
-  }
-  need_install
+  info <- try(
+    sparklyr::spark_install_find(version = spark_test_version()),
+    silent = TRUE
+  )
+  inherits(info, "try-error") || !isTRUE(info$installed)
 }
 
 spark_test_connection <- function() {
   suppressPackageStartupMessages(library(sparklyr))
   if (is.null(.env_tests$spark_connection)) {
-    version <- Sys.getenv("SPARK_VERSION", unset = "3.5.7")
     sc <- try(
-      sparklyr::spark_connect("local", version = version),
+      sparklyr::spark_connect("local", version = spark_test_version()),
       silent = TRUE
     )
     if (inherits(sc, "try-error")) {
+      if (require_spark()) {
+        stop(
+          "REQUIRE_SPARK is set but connecting to Spark failed:\n",
+          conditionMessage(attr(sc, "condition")),
+          call. = FALSE
+        )
+      }
       return(NULL)
     }
     .env_tests$spark_connection <- sc
