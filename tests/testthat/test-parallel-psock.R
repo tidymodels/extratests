@@ -3,7 +3,7 @@ suppressPackageStartupMessages(library(discrim))
 library(themis)
 library(tidymodels)
 library(modeldata)
-suppressPackageStartupMessages(library(doParallel))
+library(future)
 data(two_class_dat)
 
 # ------------------------------------------------------------------------------
@@ -15,15 +15,12 @@ folds <- vfold_cv(two_class_dat)
 
 
 test_that('LDA parallel test', {
-  library(doParallel)
-  cl <- makePSOCKcluster(2)
-  registerDoParallel(cl)
+  plan(multisession, workers = 2)
+  withr::defer(plan(sequential))
 
   expect_no_error(
     res <- fit_resamples(discrim_mod, Class ~ ., folds)
   )
-  stopCluster(cl)
-  registerDoSEQ() # stopCluster() does not reset the number of workers
 
   expect_all_equal(purrr::map_int(res$.notes, nrow), 0L)
 })
@@ -40,14 +37,12 @@ discrim_wflow <-
   add_recipe(rec)
 
 test_that('recipe-adjacent parallel test', {
-  cl <- makePSOCKcluster(2)
-  registerDoParallel(cl)
+  plan(multisession, workers = 2)
+  withr::defer(plan(sequential))
 
   expect_no_error(
     res <- fit_resamples(discrim_wflow, folds)
   )
-  stopCluster(cl)
-  registerDoSEQ()
 
   expect_all_equal(purrr::map_int(res$.notes, nrow), 0L)
 })
