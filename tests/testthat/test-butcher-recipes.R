@@ -1,6 +1,6 @@
 library(recipes)
 library(butcher)
-suppressPackageStartupMessages(library(Matrix)) # Waiting for fix in RcppML
+suppressWarnings(suppressPackageStartupMessages(library(Matrix))) # Waiting for fix in RcppML
 
 # Data sets used for testing
 data(biomass)
