@@ -30,15 +30,15 @@ test_that("evaluation time argument to tune objects", {
   )
 
   times <- 4:1
-  expect_equal(get_metric_time(metric_set(brier_survival), times), 4)
-  expect_equal(get_metric_time(metric_set(concordance_survival), times), NULL)
-  expect_equal(get_metric_time(metric_set(brier_survival_integrated), times), NULL)
-  expect_equal(
+  expect_identical(get_metric_time(metric_set(brier_survival), times), 4L)
+  expect_null(get_metric_time(metric_set(concordance_survival), times))
+  expect_null(get_metric_time(metric_set(brier_survival_integrated), times))
+  expect_identical(
     get_metric_time(
       metric_set(brier_survival, brier_survival_integrated, concordance_survival),
       times
     ),
-    4
+    4L
   )
 
 })
