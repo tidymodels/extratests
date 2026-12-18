@@ -2,7 +2,9 @@
 skip_if_not_installed("parsnip", "1.0.1")
 skip_if_not_installed("yardstick", "1.0.0")
 
-library(baguette)
+suppressPackageStartupMessages(library(baguette))
+# baguette loads butcher lazily on the first fit, which emits an S3 registration message
+suppressMessages(loadNamespace("butcher"))
 
 # bagged trees ------------------------------------------------------------
 
