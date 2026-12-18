@@ -16,12 +16,12 @@ test_that("logistic regression via brulee fits and predicts", {
 
   glm_class_pred <- predict(glm_fit, dat$test, type = "class")
   expect_s3_class(glm_class_pred, "data.frame")
-  expect_equal(nrow(glm_class_pred), 2)
+  expect_shape(glm_class_pred, nrow = 2)
   expect_named(glm_class_pred, ".pred_class")
 
   glm_prob_pred <- predict(glm_fit, dat$test, type = "prob")
   expect_s3_class(glm_prob_pred, "data.frame")
-  expect_equal(nrow(glm_prob_pred), 2)
+  expect_shape(glm_prob_pred, nrow = 2)
   expect_named(glm_prob_pred, c(".pred_one", ".pred_two"))
 })
 
@@ -54,5 +54,5 @@ test_that("logistic regression via brulee tunes without notes", {
     lr_spec %>%
     tune_grid(class ~ ., rs, grid = 2, param_info = lr_param)
 
-  expect_equal(nrow(collect_notes(lr_res)), 0)
+  expect_shape(collect_notes(lr_res), nrow = 0)
 })

@@ -16,7 +16,7 @@ test_that("linear regression via brulee fits and predicts", {
 
   ols_pred <- predict(ols_fit, dat$test)
   expect_s3_class(ols_pred, "data.frame")
-  expect_equal(nrow(ols_pred), 2)
+  expect_shape(ols_pred, nrow = 2)
   expect_named(ols_pred, ".pred")
 })
 
@@ -48,5 +48,5 @@ test_that("linear regression via brulee tunes without notes", {
     lr_spec %>%
     tune_grid(outcome ~ ., rs, grid = 2, param_info = lr_param)
 
-  expect_equal(nrow(collect_notes(lr_res)), 0)
+  expect_shape(collect_notes(lr_res), nrow = 0)
 })

@@ -17,12 +17,12 @@ test_that("classification neural network via brulee fits and predicts", {
 
   nnet_class_pred <- predict(nnet_fit, dat$test, type = "class")
   expect_s3_class(nnet_class_pred, "data.frame")
-  expect_equal(nrow(nnet_class_pred), 2)
+  expect_shape(nnet_class_pred, nrow = 2)
   expect_named(nnet_class_pred, ".pred_class")
 
   nnet_prob_pred <- predict(nnet_fit, dat$test, type = "prob")
   expect_s3_class(nnet_prob_pred, "data.frame")
-  expect_equal(nrow(nnet_prob_pred), 2)
+  expect_shape(nnet_prob_pred, nrow = 2)
   expect_named(nnet_prob_pred, c(".pred_one", ".pred_two", ".pred_three"))
 })
 
@@ -43,7 +43,7 @@ test_that("regression neural network via brulee fits and predicts", {
 
   nnet_pred <- predict(nnet_fit, dat$test)
   expect_s3_class(nnet_pred, "data.frame")
-  expect_equal(nrow(nnet_pred), 2)
+  expect_shape(nnet_pred, nrow = 2)
   expect_named(nnet_pred, ".pred")
 })
 
@@ -79,7 +79,7 @@ test_that("regression neural network via brulee tunes without notes", {
     nnet_spec %>%
     tune_grid(outcome ~ ., rs, grid = 2, param_info = nnet_param)
 
-  expect_equal(nrow(collect_notes(nnet_res)), 0)
+  expect_shape(collect_notes(nnet_res), nrow = 0)
 })
 
 test_that("classification neural network (2 hidden layers) via brulee fits and predicts", {
@@ -104,12 +104,12 @@ test_that("classification neural network (2 hidden layers) via brulee fits and p
 
   nnet_class_pred <- predict(nnet_fit, dat$test, type = "class")
   expect_s3_class(nnet_class_pred, "data.frame")
-  expect_equal(nrow(nnet_class_pred), 2)
+  expect_shape(nnet_class_pred, nrow = 2)
   expect_named(nnet_class_pred, ".pred_class")
 
   nnet_prob_pred <- predict(nnet_fit, dat$test, type = "prob")
   expect_s3_class(nnet_prob_pred, "data.frame")
-  expect_equal(nrow(nnet_prob_pred), 2)
+  expect_shape(nnet_prob_pred, nrow = 2)
   expect_named(nnet_prob_pred, c(".pred_one", ".pred_two", ".pred_three"))
 })
 
@@ -151,7 +151,7 @@ test_that("classification neural network (2 hidden layers) via brulee tunes with
     nnet_spec %>%
     tune_grid(class ~ ., rs, grid = 2, param_info = nnet_param)
 
-  expect_equal(nrow(collect_notes(nnet_res)), 0)
+  expect_shape(collect_notes(nnet_res), nrow = 0)
 })
 
 test_that("regression neural network (2 hidden layers) via brulee fits and predicts", {
@@ -171,6 +171,6 @@ test_that("regression neural network (2 hidden layers) via brulee fits and predi
 
   nnet_pred <- predict(nnet_fit, dat$test)
   expect_s3_class(nnet_pred, "data.frame")
-  expect_equal(nrow(nnet_pred), 2)
+  expect_shape(nnet_pred, nrow = 2)
   expect_named(nnet_pred, ".pred")
 })
