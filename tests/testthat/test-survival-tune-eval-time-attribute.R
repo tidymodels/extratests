@@ -144,8 +144,6 @@ test_that("tune*_() saves eval_time", {
 
   ## ------------------------------------------------------------------------------
 
-  conflicted::conflicts_prefer(testthat::is_null, .quiet = TRUE)
-
   expect_snapshot({
     set.seed(2193)
     anova_res <-
