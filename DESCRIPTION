@@ -66,6 +66,7 @@ Suggests:
     themis,
     tibble,
     tidyr,
+    torch,
     tune,
     withr,
     workflows,

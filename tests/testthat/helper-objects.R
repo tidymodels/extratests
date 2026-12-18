@@ -34,10 +34,5 @@ spark_not_installed <- function() {
 
 is_torch_working <- function() {
   res <- try(torch::torch_tensor(1), silent = TRUE)
-  if (inherits(res, "try-error")) {
-    ret <- FALSE
-  } else {
-    ret <- TRUE
-  }
-  ret
+  !inherits(res, "try-error")
 }
