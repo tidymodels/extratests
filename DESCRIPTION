@@ -11,6 +11,7 @@ License: MIT + file LICENSE
 Depends: 
     tidymodels
 Suggests: 
+    aorsf,
     baguette,
     bonsai,
     BradleyTerry2,
@@ -21,26 +22,31 @@ Suggests:
     dials,
     dimRed,
     discrim,
-    doParallel,
     dplyr,
     earth,
     fastICA,
     finetune,
     flexsurv,
+    future,
+    grf,
     glmnet,
     hardhat,
+    kknn,
+    LiblineaR,
+    lightgbm,
     lubridate,
+    MASS,
     Matrix,
     mda,
     mixOmics,
     modeldata,
     modeltime,
     multilevelmod,
-    parallel,
     parsnip,
     pec,
     pillar (>= 1.6.5.9001),
     poissonreg,
+    prodlim,
     pscl,
     purrr,
     randomForest,
@@ -61,18 +67,20 @@ Suggests:
     tibble,
     tidyr,
     tune,
+    withr,
     workflows,
     workflowsets,
     xgboost,
-    yardstick
+    yardstick,
+    ggplot2
 Remotes:
     mixOmicsTeam/mixOmics,
     r-lib/pillar
 biocViews: mixOmics
 Config/testthat/edition: 3
+Config/testthat/start-first: parsnip-extension-messaging
 Encoding: UTF-8
 Language: en-US
 LazyData: true
 Roxygen: list(markdown = TRUE)
 RoxygenNote: 7.1.1.9001
-Config/testthat/start-first: parsnip-extension-messaging

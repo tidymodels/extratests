@@ -12,13 +12,13 @@ rs <- bootstraps(mtcars, times = 5)
 
 test_that('grid search', {
   set.seed(2893)
-  expect_error(
+  expect_no_error(
     mars_tune <-
       mars_mod %>%
-      tune_grid(mpg ~ ., resamples = rs, grid = 4),
-    regex = NA
+      tune_grid(mpg ~ ., resamples = rs, grid = 4)
   )
-  expect_equal(nrow(collect_metrics(mars_tune)), 8)
+  num_mtrc <- nrow(as_tibble(.get_tune_metrics(mars_tune)))
+  expect_identical(nrow(collect_metrics(mars_tune)), num_mtrc * 4L)
 })
 
 
@@ -26,15 +26,12 @@ test_that('grid search', {
 
 test_that('Bayes search', {
   set.seed(2893)
-  expect_error(
+  expect_no_error(
     mars_search <-
       mars_mod %>%
-      tune_bayes(mpg ~ ., resamples = rs, initial = 3, iter = 2),
-    regex = NA
+      tune_bayes(mpg ~ ., resamples = rs, initial = 3, iter = 2) %>%
+      suppressMessages()
   )
-  expect_equal(nrow(collect_metrics(mars_search)), 10)
+  num_mtrc <- nrow(as_tibble(.get_tune_metrics(mars_search)))
+  expect_identical(nrow(collect_metrics(mars_search)), num_mtrc * 5L)
 })
-
-
-
-

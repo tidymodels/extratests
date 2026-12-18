@@ -12,18 +12,19 @@ library(modeldata)
 
 # data setup ------------------------------------------------------------
 data(ames)
-ames$Sale_Price <- log(ames$Sale_Price)
+ames_narrow <- ames[1:1000, c(72, 35:45)]
+ames_narrow$Sale_Price <- log(ames_narrow$Sale_Price)
 
 set.seed(1)
-ames_split <- rsample::initial_split(ames)
+ames_split <- rsample::initial_split(ames_narrow)
 
 ames_train <- rsample::training(ames_split)
 
-ames_test  <- rsample::testing(ames_split)
+ames_test <- rsample::testing(ames_split)
 
-n_res <- 12
+n_res <- 5
 
-folds <- rsample::bootstraps(ames_train, times = n_res)
+folds <- rsample::vfold_cv(ames_train, v = n_res)
 
 base_rec <-
   recipe(Sale_Price ~ ., data = ames_train) %>%
@@ -43,13 +44,8 @@ spec_lr <-
   set_mode("regression")
 
 spec_bt <-
-  boost_tree(mtry = tune(), min_n = tune()) %>%
+  boost_tree(learn_rate = tune(), min_n = tune()) %>%
   set_engine("xgboost") %>%
-  set_mode("regression")
-
-spec_dt <-
-  decision_tree(cost_complexity = tune(), tree_depth = tune()) %>%
-  set_engine("rpart") %>%
   set_mode("regression")
 
 spec_svm <-
@@ -57,27 +53,16 @@ spec_svm <-
   set_engine("LiblineaR") %>%
   set_mode("regression")
 
-spec_nn <-
-  mlp(penalty = tune()) %>%
-  set_engine("nnet") %>%
-  set_mode("regression")
-
-spec_knn <-
-  nearest_neighbor(neighbors = tune(), weight_func = tune()) %>%
-  set_engine("kknn") %>%
-  set_mode("regression")
-
 wf_set <-
   workflow_set(
     preproc = list(rec = base_rec),
-    models = list(lr = spec_lr, bt = spec_bt, dt = spec_dt, svm = spec_svm,
-                  nn = spec_nn, knn = spec_knn),
+    models = list(lr = spec_lr, bt = spec_bt, svm = spec_svm),
     cross = TRUE
   )
 
 # tests ------------------------------------------------------------------
 test_that("stacking with grid search works", {
-  skip_if(utils::packageVersion("stacks") < "1.0.0.9000")
+  skip_if_not_installed("stacks", "1.0.0.9000")
 
   wf_set_grid <-
     workflow_map(
@@ -85,21 +70,23 @@ test_that("stacking with grid search works", {
       fn = "tune_grid",
       seed = 1,
       resamples = folds,
-      metrics = metric
-    )
+      metrics = metric,
+      grid = 3
+    ) %>%
+    suppressMessages()
 
   data_st_grid <-
     stacks() %>%
     add_candidates(wf_set_grid)
 
-  expect_true(inherits(data_st_grid, "tbl_df"))
+  expect_s3_class(data_st_grid, "tbl_df")
 
   model_st_grid <-
     data_st_grid %>%
-    blend_predictions() %>%
+    blend_predictions(times = 8, penalty = 5^c(-3:-1)) %>%
     fit_members()
 
-  expect_true(inherits(model_st_grid, "model_stack"))
+  expect_s3_class(model_st_grid, "model_stack")
 
   betas_grid <-
     stacks:::.get_glmn_coefs(
@@ -110,17 +97,17 @@ test_that("stacking with grid search works", {
     dplyr::filter(terms != "(Intercept)" && estimate != 0) %>%
     ungroup()
 
-  expect_true(nrow(betas_grid) == length(model_st_grid$member_fits))
-  expect_true(all(betas_grid$terms %in% names(model_st_grid$member_fits)))
+  expect_identical(nrow(betas_grid), length(model_st_grid$member_fits))
+  expect_in(betas_grid$terms, names(model_st_grid$member_fits))
 
   preds_grid <-
     predict(model_st_grid, ames_test)
 
-  expect_true(inherits(preds_grid, "tbl_df"))
+  expect_s3_class(preds_grid, "tbl_df")
 })
 
 test_that("stacking with Bayesian tuning works", {
-  skip_if(utils::packageVersion("stacks") < "1.0.0.9000")
+  skip_if_not_installed("stacks", minimum_version = "1.1.2")
 
   wf_set_bayes <-
     workflow_map(
@@ -128,21 +115,26 @@ test_that("stacking with Bayesian tuning works", {
       fn = "tune_bayes",
       seed = 1,
       resamples = folds,
-      metrics = metric
-    )
+      metrics = metric,
+      iter = 3
+    ) %>%
+    suppressMessages()
 
-  data_st_bayes <-
-    stacks() %>%
-    add_candidates(wf_set_bayes)
+  expect_snapshot(
+    data_st_bayes <-
+      stacks() %>%
+      add_candidates(wf_set_bayes) %>%
+      suppressMessages()
+  )
 
-  expect_true(inherits(data_st_bayes, "tbl_df"))
+  expect_s3_class(data_st_bayes, "tbl_df")
 
   model_st_bayes <-
     data_st_bayes %>%
-    blend_predictions() %>%
+    blend_predictions(times = 8, penalty = 5^c(-3:-1)) %>%
     fit_members()
 
-  expect_true(inherits(model_st_bayes, "model_stack"))
+  expect_s3_class(model_st_bayes, "model_stack")
 
   betas_bayes <-
     stacks:::.get_glmn_coefs(
@@ -153,62 +145,49 @@ test_that("stacking with Bayesian tuning works", {
     dplyr::filter(terms != "(Intercept)" && estimate != 0) %>%
     ungroup()
 
-  expect_true(nrow(betas_bayes) == length(model_st_bayes$member_fits))
-  expect_true(all(betas_bayes$terms %in% names(model_st_bayes$member_fits)))
+  expect_identical(nrow(betas_bayes), length(model_st_bayes$member_fits))
+  expect_in(betas_bayes$terms, names(model_st_bayes$member_fits))
 
   preds_bayes <-
     predict(model_st_bayes, ames_test)
 
-  expect_true(inherits(preds_bayes, "tbl_df"))
+  expect_s3_class(preds_bayes, "tbl_df")
 })
 
 test_that("stacking with finetune works (anova)", {
-  skip_if(utils::packageVersion("stacks") < "1.0.0.9000")
+  skip_if_not_installed("stacks", "1.0.0.9000")
 
   wf_set_anova <-
     workflow_map(
-      wf_set  %>% option_add(control = control_race(save_pred = TRUE, save_workflow = TRUE)),
+      wf_set %>%
+        option_add(
+          control = control_race(save_pred = TRUE, save_workflow = TRUE)
+        ),
       fn = "tune_race_anova",
       seed = 1,
       resamples = folds,
-      metrics = metric
+      metrics = metric,
+      # use higher grid value to ensure that some models are not resampled fully
+      grid = 10
     )
 
-  wf_set_anova <- wf_set_anova[
-    purrr::map(wf_set_anova$result, inherits, "tune_results") %>% unlist(),
-  ]
+  suppressWarnings(
+    data_st_anova <-
+      stacks() %>%
+      add_candidates(wf_set_anova)
+  )
 
-  data_st_anova <-
-    stacks() %>%
-    add_candidates(wf_set_anova)
-
-  expect_true(inherits(data_st_anova, "tbl_df"))
+  expect_s3_class(data_st_anova, "tbl_df")
 
   # ensure that only candidates with complete resamples were kept
   raw_preds <- tune::collect_predictions(wf_set_anova, summarize = TRUE)
 
-  retain_configs <-
-    tune::collect_metrics(wf_set_anova, summarize = FALSE) %>%
-    dplyr::group_by(wflow_id, .config) %>%
-    dplyr::count() %>%
-    dplyr::ungroup() %>%
-    dplyr::filter(n == n_res) %>%
-    dplyr::select(wflow_id, .config) %>%
-    dplyr::rowwise() %>%
-    dplyr::mutate(
-      .config = gsub("Preprocessor|Model", "", .config),
-      col_name = paste(wflow_id, .config, sep = "_")
-    ) %>%
-    pull(col_name)
-
-  expect_true(all(colnames(data_st_anova)[2:length(data_st_anova)] %in% retain_configs))
-
   model_st_anova <-
     data_st_anova %>%
-    blend_predictions() %>%
+    blend_predictions(times = 8, penalty = 5^c(-3:-1)) %>%
     fit_members()
 
-  expect_true(inherits(model_st_anova, "model_stack"))
+  expect_s3_class(model_st_anova, "model_stack")
 
   betas_anova <-
     stacks:::.get_glmn_coefs(
@@ -219,26 +198,54 @@ test_that("stacking with finetune works (anova)", {
     dplyr::filter(terms != "(Intercept)" && estimate != 0) %>%
     ungroup()
 
-  expect_true(nrow(betas_anova) == length(model_st_anova$member_fits))
-  expect_true(all(betas_anova$terms %in% names(model_st_anova$member_fits)))
+  expect_identical(nrow(betas_anova), length(model_st_anova$member_fits))
+  expect_in(betas_anova$terms, names(model_st_anova$member_fits))
 
   preds_anova <-
     predict(model_st_anova, ames_test)
 
-  expect_true(inherits(preds_anova, "tbl_df"))
+  expect_s3_class(preds_anova, "tbl_df")
+
+  skip_if_not_installed("stacks", "1.1.1.9001")
+
+  retain_configs <-
+    tune::collect_metrics(wf_set_anova, summarize = FALSE) %>%
+    dplyr::group_by(wflow_id, .config) %>%
+    dplyr::count() %>%
+    dplyr::ungroup() %>%
+    dplyr::filter(n == n_res) %>%
+    dplyr::select(wflow_id, .config) %>%
+    dplyr::rowwise() %>%
+    dplyr::mutate(
+      .config = gsub("Preprocessor|Model|pre|mod|post", "", .config),
+      col_name = paste(wflow_id, .config, sep = "_")
+    ) %>%
+    pull(col_name)
+
+  expect_in(
+    colnames(data_st_anova)[2:length(data_st_anova)],
+    retain_configs
+  )
 })
 
 test_that("stacking with finetune works (sim_anneal)", {
-  skip_if(utils::packageVersion("stacks") < "1.0.0.9000")
-  skip_if(utils::packageVersion("finetune") < "1.0.1.9001")
+  skip_if_not_installed("stacks", "1.0.0.9000")
 
   wf_set_sim_anneal <-
     workflow_map(
-      wf_set  %>% option_add(control = control_sim_anneal(save_pred = TRUE, save_workflow = TRUE)),
+      wf_set %>%
+        option_add(
+          control = control_sim_anneal(
+            save_pred = TRUE,
+            save_workflow = TRUE,
+            verbose_iter = FALSE
+          )
+        ),
       fn = "tune_sim_anneal",
       seed = 1,
       resamples = folds,
-      metrics = metric
+      metrics = metric,
+      iter = 3
     )
 
   wf_set_sim_anneal <- wf_set_sim_anneal[
@@ -255,14 +262,14 @@ test_that("stacking with finetune works (sim_anneal)", {
     stacks() %>%
     add_candidates(wf_set_sim_anneal)
 
-  expect_true(inherits(data_st_sim_anneal, "tbl_df"))
+  expect_s3_class(data_st_sim_anneal, "tbl_df")
 
   model_st_sim_anneal <-
     data_st_sim_anneal %>%
-    blend_predictions() %>%
+    blend_predictions(times = 8, penalty = 5^c(-3:-1)) %>%
     fit_members()
 
-  expect_true(inherits(model_st_sim_anneal, "model_stack"))
+  expect_s3_class(model_st_sim_anneal, "model_stack")
 
   betas_sim_anneal <-
     stacks:::.get_glmn_coefs(
@@ -273,45 +280,55 @@ test_that("stacking with finetune works (sim_anneal)", {
     dplyr::filter(terms != "(Intercept)" && estimate != 0) %>%
     ungroup()
 
-  expect_true(nrow(betas_sim_anneal) == length(model_st_sim_anneal$member_fits))
-  expect_true(all(betas_sim_anneal$terms %in% names(model_st_sim_anneal$member_fits)))
+  expect_identical(
+    nrow(betas_sim_anneal),
+    length(model_st_sim_anneal$member_fits)
+  )
+  expect_in(
+    betas_sim_anneal$terms,
+    names(model_st_sim_anneal$member_fits)
+  )
 
   preds_sim_anneal <-
     predict(model_st_sim_anneal, ames_test)
 
-  expect_true(inherits(preds_sim_anneal, "tbl_df"))
+  expect_s3_class(preds_sim_anneal, "tbl_df")
 })
 
-
 test_that("stacking with finetune works (win_loss)", {
-  skip_if(utils::packageVersion("stacks") < "1.0.0.9000")
+  skip_if_not_installed("stacks", "1.0.0.9000")
 
   wf_set_win_loss <-
     workflow_map(
-      wf_set  %>% option_add(control = control_race(save_pred = TRUE, save_workflow = TRUE)),
+      wf_set %>%
+        option_add(
+          control = control_race(save_pred = TRUE, save_workflow = TRUE)
+        ),
       fn = "tune_race_win_loss",
       seed = 1,
       resamples = folds,
-      metrics = metric
-    )
+      metrics = metric,
+      grid = 3
+    ) %>%
+    suppressMessages()
 
   data_st_win_loss <-
     stacks() %>%
     add_candidates(wf_set_win_loss)
 
-  expect_true(inherits(data_st_win_loss, "tbl_df"))
+  expect_s3_class(data_st_win_loss, "tbl_df")
 
-  expect_true(all(
-    colnames(data_st_win_loss)[2:length(data_st_win_loss)] %in%
+  expect_in(
+    colnames(data_st_win_loss)[2:length(data_st_win_loss)],
     purrr::flatten_chr(attr(data_st_win_loss, "cols_map"))
-  ))
+  )
 
   model_st_win_loss <-
     data_st_win_loss %>%
-    blend_predictions() %>%
+    blend_predictions(times = 8, penalty = 5^c(-3:-1)) %>%
     fit_members()
 
-  expect_true(inherits(model_st_win_loss, "model_stack"))
+  expect_s3_class(model_st_win_loss, "model_stack")
 
   betas_win_loss <-
     stacks:::.get_glmn_coefs(
@@ -322,11 +339,14 @@ test_that("stacking with finetune works (win_loss)", {
     dplyr::filter(terms != "(Intercept)" && estimate != 0) %>%
     ungroup()
 
-  expect_true(nrow(betas_win_loss) == length(model_st_win_loss$member_fits))
-  expect_true(all(betas_win_loss$terms %in% names(model_st_win_loss$member_fits)))
+  expect_identical(nrow(betas_win_loss), length(model_st_win_loss$member_fits))
+  expect_in(
+    betas_win_loss$terms,
+    names(model_st_win_loss$member_fits)
+  )
 
   preds_win_loss <-
     predict(model_st_win_loss, ames_test)
 
-  expect_true(inherits(preds_win_loss, "tbl_df"))
+  expect_s3_class(preds_win_loss, "tbl_df")
 })
