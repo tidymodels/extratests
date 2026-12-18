@@ -1,3 +1,5 @@
+library(tidymodels)
+
 test_that("logistic regression via brulee", {
   skip_if_not_installed("torch")
   skip_if_not(any(get_from_env("logistic_reg")$engine == "brulee"))

@@ -1,3 +1,5 @@
+library(tidymodels)
+
 test_that("classification neural network via brulee", {
   skip_if_not_installed("torch")
   skip_if_not(any(get_from_env("mlp")$engine == "brulee"))
@@ -143,4 +145,3 @@ test_that("regression neural network (2 hidden layers) via brulee", {
   expect_true(nrow(nnet_class_pred) == 2)
   expect_named(nnet_class_pred, ".pred")
 })
-

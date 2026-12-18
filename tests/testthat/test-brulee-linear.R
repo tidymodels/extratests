@@ -1,3 +1,5 @@
+library(tidymodels)
+
 test_that("linear regression via brulee", {
   skip_if_not_installed("torch")
   skip_if_not(any(get_from_env("linear_reg")$engine == "brulee"))
@@ -40,4 +42,3 @@ test_that("linear regression via brulee", {
   expect_true(nrow(collect_notes(lr_res)) == 0)
 
 })
-

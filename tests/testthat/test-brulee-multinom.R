@@ -1,3 +1,5 @@
+library(tidymodels)
+
 test_that("multinomial regression via brulee", {
   skip_if_not_installed("torch")
   skip_if_not(any(get_from_env("multinom_reg")$engine == "brulee"))
