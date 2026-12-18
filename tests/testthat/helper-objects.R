@@ -95,3 +95,10 @@ spark_test_connection <- function() {
 expect_ptype <- function(x, ptype) {
   expect_identical(x[0, names(ptype)], ptype)
 }
+
+# ------------------------------------------------------------------------------
+
+is_torch_working <- function() {
+  res <- try(torch::torch_tensor(1), silent = TRUE)
+  !inherits(res, "try-error")
+}
