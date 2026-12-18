@@ -157,7 +157,7 @@ test_that("data descriptors and quosures work", {
 
   # use data descriptor .cols()
   # formula has 3 predictor columns, thus penalty is 1
-  f_fit <- linear_reg(penalty = .cols() - 2, mixture = my_mixture) %>%
+  f_fit <- poisson_reg(penalty = .cols() - 2, mixture = my_mixture) %>%
     set_engine("glmnet", nlambda = 15) %>%
     fit(count ~ ., data = seniors)
 
