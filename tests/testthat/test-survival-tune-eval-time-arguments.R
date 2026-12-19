@@ -16,7 +16,7 @@ test_that("evaluation time argument to tune objects", {
   expect_snapshot(error = TRUE,
                   spec %>% tune_grid(Surv(time, status) ~ ., resamples = rs, metrics = mtr)
   )
-  expect_snapshot(error = TRUE,
+  expect_snapshot(error = TRUE, variant = tune_dev_variant(),
                   spec %>% tune_grid(Surv(time, status) ~ ., resamples = rs, metrics = reg_mtr)
   )
   expect_snapshot(

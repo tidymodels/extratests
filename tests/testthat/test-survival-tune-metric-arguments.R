@@ -30,30 +30,30 @@ test_that("metric inputs are checked for censored regression models", {
 
   expect_snapshot(check_metrics_arg(NULL, wflow))
 
-  expect_snapshot(check_metrics_arg(met_reg, wflow), error = TRUE)
-  expect_snapshot(check_metrics_arg(met_cls, wflow), error = TRUE)
+  expect_snapshot(check_metrics_arg(met_reg, wflow), error = TRUE, variant = tune_dev_variant())
+  expect_snapshot(check_metrics_arg(met_cls, wflow), error = TRUE, variant = tune_dev_variant())
   expect_snapshot(check_metrics_arg(met_srv, wflow))
 
   # ------------------------------------------------------------------------------
   # resampling
 
-  expect_snapshot(fit_resamples(wflow, rs, metrics = met_cls), error = TRUE)
-  expect_snapshot(fit_resamples(wflow, rs, metrics = met_reg), error = TRUE)
+  expect_snapshot(fit_resamples(wflow, rs, metrics = met_cls), error = TRUE, variant = tune_dev_variant())
+  expect_snapshot(fit_resamples(wflow, rs, metrics = met_reg), error = TRUE, variant = tune_dev_variant())
 
   # ------------------------------------------------------------------------------
   # tuning
 
-  expect_snapshot(tune_grid(wflow_tune, rs, metrics = met_cls), error = TRUE)
-  expect_snapshot(tune_grid(wflow_tune, rs, metrics = met_reg), error = TRUE)
+  expect_snapshot(tune_grid(wflow_tune, rs, metrics = met_cls), error = TRUE, variant = tune_dev_variant())
+  expect_snapshot(tune_grid(wflow_tune, rs, metrics = met_reg), error = TRUE, variant = tune_dev_variant())
 
-  expect_snapshot(tune_bayes(wflow_tune, rs, metrics = met_cls), error = TRUE)
-  expect_snapshot(tune_bayes(wflow_tune, rs, metrics = met_reg), error = TRUE)
+  expect_snapshot(tune_bayes(wflow_tune, rs, metrics = met_cls), error = TRUE, variant = tune_dev_variant())
+  expect_snapshot(tune_bayes(wflow_tune, rs, metrics = met_reg), error = TRUE, variant = tune_dev_variant())
 
   # ------------------------------------------------------------------------------
   # final fit
 
-  expect_snapshot(last_fit(wflow, split, metrics = met_cls), error = TRUE)
-  expect_snapshot(last_fit(wflow, split, metrics = met_reg), error = TRUE)
+  expect_snapshot(last_fit(wflow, split, metrics = met_cls), error = TRUE, variant = tune_dev_variant())
+  expect_snapshot(last_fit(wflow, split, metrics = met_reg), error = TRUE, variant = tune_dev_variant())
 
 })
 
