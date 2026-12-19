@@ -28,11 +28,11 @@ test_that("metric inputs are checked for censored regression models", {
   # ------------------------------------------------------------------------------
   # check inputs
 
-  expect_snapshot(check_metrics_arg(NULL, wflow))
+  expect_snapshot(check_metrics_arg(NULL, wflow), variant = tune_dev_variant())
 
   expect_snapshot(check_metrics_arg(met_reg, wflow), error = TRUE, variant = tune_dev_variant())
   expect_snapshot(check_metrics_arg(met_cls, wflow), error = TRUE, variant = tune_dev_variant())
-  expect_snapshot(check_metrics_arg(met_srv, wflow))
+  expect_snapshot(check_metrics_arg(met_srv, wflow), variant = tune_dev_variant())
 
   # ------------------------------------------------------------------------------
   # resampling

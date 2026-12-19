@@ -13,17 +13,17 @@ test_that("evaluation time argument to tune objects", {
   mtr <- metric_set(brier_survival)
   reg_mtr <- metric_set(rmse)
 
-  expect_snapshot(error = TRUE,
+  expect_snapshot(error = TRUE, variant = tune_dev_variant(),
                   spec %>% tune_grid(Surv(time, status) ~ ., resamples = rs, metrics = mtr)
   )
   expect_snapshot(error = TRUE, variant = tune_dev_variant(),
                   spec %>% tune_grid(Surv(time, status) ~ ., resamples = rs, metrics = reg_mtr)
   )
-  expect_snapshot(
+  expect_snapshot(variant = tune_dev_variant(),
     linear_reg() %>% tune_grid(age ~ ., resamples = rs, metrics = reg_mtr, eval_time = 1)
   )
 
-  expect_snapshot(error = TRUE,
+  expect_snapshot(error = TRUE, variant = tune_dev_variant(),
                   no_usable_times <-
                     spec %>%
                     tune_grid(Surv(time, status) ~ ., resamples = rs, metrics = mtr, eval_time = c(-1, Inf))
