@@ -33,6 +33,9 @@ jobs:
       GITHUB_PAT: ${{ secrets.GITHUB_TOKEN }}
       R_COMPILE_AND_INSTALL_PACKAGES: 'always'
       R_KEEP_PKG_SOURCE: yes
+      # R 4.6 defaults to Bioconductor 3.23, whose BiocParallel does not compile
+      # with BH >= 1.93. Remove once R's default is >= 3.24.
+      R_BIOC_VERSION: '3.24'
       SPARK_VERSION: ${{ matrix.config.spark }}
       REQUIRE_SPARK: 'true'
 
